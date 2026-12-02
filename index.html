@@ -4,90 +4,230 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#171b1e">
-<title>Вторая жизнь 0.4</title>
+<meta name="theme-color" content="#17282a">
+<title>Вторая жизнь 0.5 — Retro Future</title>
 <style>
-:root{--bg:#151a1d;--panel:#222a2e;--panel2:#303a3f;--line:#465158;--text:#edf1ef;--muted:#a4b0b2;--gold:#d8b16b;--green:#91bd98}
+:root{
+ --bg:#142326;--panel:#203437;--panel2:#2b4547;
+ --line:#587273;--text:#f5ead5;--muted:#b6c3b9;
+ --orange:#f18a43;--gold:#e5bd70;--teal:#70c8b7;
+ --cream:#f5e5c4;--red:#d9795d;--green:#9bc99d;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 0%,#39454a,#151a1d 65%);color:var(--text);font-family:system-ui,-apple-system,Arial,sans-serif}
+body{
+ margin:0;color:var(--text);
+ background:
+ radial-gradient(ellipse at 50% -10%,#55706b 0%,transparent 55%),
+ linear-gradient(160deg,#1d3435,#101d20 75%);
+ font-family:system-ui,-apple-system,Arial,sans-serif;
+ min-height:100vh;
+}
 button{font:inherit;color:inherit;cursor:pointer}
 .app{max-width:760px;margin:auto;padding:16px 14px 90px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:15px}
-.brand{font-size:21px;font-weight:900;letter-spacing:-.7px}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
-.money{background:#293a30;border:1px solid #617c65;border-radius:12px;padding:10px;color:#c5e5c9;font-weight:850}
+.brand{font-size:21px;font-weight:950;letter-spacing:-.7px;color:var(--cream)}
+.brand small{display:block;color:var(--teal);font-size:10px;letter-spacing:2.2px;margin-top:3px}
+.money{
+ background:linear-gradient(145deg,#60452c,#342c25);
+ border:1px solid var(--gold);border-radius:12px;padding:10px;
+ color:#ffe2a5;font-weight:900;box-shadow:inset 0 1px #ffffff30,0 5px 15px #0005;
+}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat,.panel{background:#222a2e;border:1px solid var(--line);border-radius:14px;padding:11px}
+.stat,.panel{
+ background:linear-gradient(145deg,#294447,#1c3033);
+ border:1px solid var(--line);border-radius:14px;padding:11px;
+ box-shadow:0 6px 16px #0003,inset 0 1px #ffffff0b;
+}
 .stat span{display:block;color:var(--muted);font-size:10px}
-.stat b{font-size:18px}
+.stat b{font-size:18px;color:var(--cream)}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:13px 0}
-.tab,.action,.smallbtn{background:#303a40;border:1px solid #58666c;border-radius:10px;padding:11px 5px;font-weight:750}
-.tab{font-size:12px;color:#b9c3c4}
-.tab.active{background:#59666a;color:white;border-color:#a4b0b2}
+.tab,.action,.smallbtn{
+ background:linear-gradient(145deg,#365456,#263e40);
+ border:1px solid #6b8985;border-radius:10px;padding:11px 5px;
+ font-weight:800;box-shadow:inset 0 1px #ffffff18;
+}
+.tab{font-size:12px;color:#d1ddd2}
+.tab.active{
+ background:linear-gradient(145deg,#e18b4d,#a95231);
+ color:#fff6e8;border-color:#ffc17d;
+ box-shadow:0 0 15px #ed8c4a44,inset 0 1px #ffffff50;
+}
 .panel{padding:14px;margin-bottom:12px}
-h2{font-size:17px;margin:0 0 5px}
+h2{font-size:17px;margin:0 0 5px;color:var(--cream)}
 .sub{font-size:12px;color:var(--muted);line-height:1.5}
-.workbench{position:relative;overflow:hidden;margin-top:12px;padding:13px;border:1px solid #667278;border-radius:17px;background:linear-gradient(145deg,#465157,#252d31 55%,#1d2428);box-shadow:0 12px 30px #0007,inset 0 1px #ffffff20}
-.workbench:before{content:"";position:absolute;inset:-50% -20%;background:linear-gradient(110deg,transparent 35%,#ffffff0c 48%,transparent 60%);animation:lightSweep 8s linear infinite;pointer-events:none}
+.workbench{
+ position:relative;overflow:hidden;margin-top:12px;padding:13px;
+ border:1px solid #9a8060;border-radius:17px;
+ background:
+ radial-gradient(ellipse at 50% 0%,#61716a,#354b49 50%,#1d3031);
+ box-shadow:0 14px 30px #0008,inset 0 1px #ffffff30;
+}
+.workbench:before{
+ content:"";position:absolute;inset:-50% -20%;
+ background:linear-gradient(110deg,transparent 35%,#ffffff12 48%,transparent 60%);
+ animation:lightSweep 9s linear infinite;pointer-events:none;
+}
+.workbench:after{
+ content:"";position:absolute;left:8%;right:8%;top:7px;height:2px;
+ background:linear-gradient(90deg,transparent,var(--orange),var(--teal),transparent);
+ opacity:.7;box-shadow:0 0 12px var(--teal);
+}
 @keyframes lightSweep{from{transform:translateX(-35%)}to{transform:translateX(35%)}}
-.shelf{height:10px;background:linear-gradient(#a17a50,#503a29);border-radius:5px;margin-bottom:12px;box-shadow:0 4px 8px #0008}
-.object{position:relative;min-height:220px;border:1px solid #718087;border-radius:13px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 38%,#68747a,#252d31 75%);touch-action:none;user-select:none}
-.object:after{content:"";position:absolute;bottom:0;left:0;right:0;height:35px;background:linear-gradient(transparent,#090c0eaa);pointer-events:none}
-.item-art{font-size:112px;z-index:1;filter:drop-shadow(0 15px 9px #000b);pointer-events:none;transition:filter .4s,transform .4s}
-.object.finished .item-art{filter:drop-shadow(0 0 18px #f4d28c) drop-shadow(0 12px 8px #0009);transform:scale(1.07)}
-.grime{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 18% 25%,#29231bd0 0 9%,transparent 19%),radial-gradient(ellipse at 75% 65%,#211b17d0 0 11%,transparent 23%),radial-gradient(ellipse at 48% 12%,#463a2bd0 0 8%,transparent 18%),radial-gradient(ellipse at 33% 78%,#171512c9 0 9%,transparent 20%);mix-blend-mode:m;transition:opacity .15s}
-.object-label{position:absolute;bottom:9px;left:10px;z-index:3;font-size:10px;background:#0009;padding:5px 8px;border-radius:7px}
+.shelf{
+ height:12px;background:linear-gradient(#d09b5d,#81502f 45%,#4a3024);
+ border-radius:5px;margin:7px 0 12px;box-shadow:0 5px 9px #0009;
+}
+.object{
+ position:relative;min-height:220px;border:1px solid #a2b7a5;
+ border-radius:13px;overflow:hidden;display:flex;align-items:center;
+ justify-content:center;
+ background:
+ radial-gradient(ellipse at 50% 40%,#78928a,#344d4c 72%),
+ repeating-linear-gradient(90deg,transparent 0 25px,#ffffff05 26px 27px);
+ touch-action:none;user-select:none;
+}
+.object:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:repeating-linear-gradient(0deg,transparent 0 22px,#ffffff08 23px 24px);
+}
+.object:after{
+ content:"";position:absolute;bottom:0;left:0;right:0;height:35px;
+ background:linear-gradient(transparent,#071416bb);pointer-events:none;
+}
+.item-art{
+ font-size:112px;z-index:1;filter:drop-shadow(0 15px 9px #000b);
+ pointer-events:none;transition:filter .4s,transform .4s;
+ animation:itemFloat 4s ease-in-out infinite;
+}
+@keyframes itemFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.object.finished .item-art{
+ filter:drop-shadow(0 0 20px #ffe0a0) drop-shadow(0 12px 8px #0009);
+ transform:scale(1.07);
+}
+.grime{
+ position:absolute;inset:0;z-index:2;pointer-events:none;
+ background:
+ radial-gradient(ellipse at 18% 25%,#29231bd0 0 9%,transparent 19%),
+ radial-gradient(ellipse at 75% 65%,#211b17d0 0 11%,transparent 23%),
+ radial-gradient(ellipse at 48% 12%,#463a2bd0 0 8%,transparent 18%),
+ radial-gradient(ellipse at 33% 78%,#171512c9 0 9%,transparent 20%);
+ mix-blend-mode:m;transition:opacity .15s;
+}
+.object-label{
+ position:absolute;bottom:9px;left:10px;z-index:3;font-size:10px;
+ background:#102426d9;padding:5px 8px;border-radius:7px;
+ border:1px solid #8da49a;
+}
 .particles{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
-.particle{position:absolute;width:5px;height:5px;border-radius:50%;background:#e5d0a1;animation:floatUp 2s ease-out forwards}
-@keyframes floatUp{0%{opacity:0;transform:translateY(12px) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(-85px) scale(0)}}
-.spark{position:absolute;width:9px;height:9px;background:#fff2b0;transform:rotate(45deg);animation:spark .7s ease-out forwards;pointer-events:none}
+.particle{
+ position:absolute;width:5px;height:5px;border-radius:50%;
+ background:#f6d69a;box-shadow:0 0 8px #ffd78b;
+ animation:floatUp 2s ease-out forwards;
+}
+@keyframes floatUp{
+ 0%{opacity:0;transform:translateY(12px) scale(.5)}
+ 20%{opacity:1}100%{opacity:0;transform:translateY(-85px) scale(0)}
+}
+.spark{
+ position:absolute;width:9px;height:9px;background:#fff2b0;
+ transform:rotate(45deg);animation:spark .7s ease-out forwards;
+ pointer-events:none;box-shadow:0 0 12px #fff0a0;
+}
 @keyframes spark{to{opacity:0;transform:rotate(225deg) scale(3)}}
 .progress{margin:13px 0 8px}
 .progress-head{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:6px}
-.bar{height:9px;background:#101517;border-radius:10px;overflow:hidden}
-.fill{height:100%;width:0;background:linear-gradient(90deg,#779b7d,#d0dca8);transition:width .25s}
-.stage{display:inline-block;color:#e3c58d;border:1px solid #806c48;border-radius:20px;padding:4px 9px;font-size:10px;margin-top:9px}
+.bar{height:9px;background:#102023;border-radius:10px;overflow:hidden;border:1px solid #526c68}
+.fill{
+ height:100%;width:0;
+ background:linear-gradient(90deg,#56aa9b,#e6bd70);
+ transition:width .25s;box-shadow:0 0 10px #7ed4b5;
+}
+.stage{
+ display:inline-block;color:#ffe0a1;border:1px solid #b98c54;
+ background:#5a432c66;border-radius:20px;padding:4px 9px;
+ font-size:10px;margin-top:9px;
+}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.tool{background:#2c353a;border:1px solid #46545a;border-radius:11px;padding:10px;text-align:center;font-size:11px;color:#c6d0d1}
+.tool{
+ background:linear-gradient(145deg,#38595a,#253d3e);
+ border:1px solid #64827d;border-radius:11px;padding:10px;
+ text-align:center;font-size:11px;color:#e0e5d7;
+}
 .tool b{display:block;font-size:23px;margin-bottom:4px}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .action{flex:1;min-width:100px;font-size:12px}
-.primary{background:#927044;border-color:#c39a5e}
+.primary{
+ background:linear-gradient(145deg,#f09a51,#bd5e35);
+ border-color:#ffc17b;color:#fff8e9;
+}
 .action:disabled,.smallbtn:disabled{opacity:.35}
-.notice{font-size:12px;color:#d4dfd9;min-height:20px;margin-top:10px}
-.recipe{background:#1a2226;border:1px solid #424e54;padding:11px;border-radius:10px;margin-top:10px;font-size:12px;color:#b9c3c4;line-height:1.5}
+.notice{font-size:12px;color:#dce7dc;min-height:20px;margin-top:10px}
+.recipe{
+ background:#182b2d;border:1px solid #536e69;padding:11px;
+ border-radius:10px;margin-top:10px;font-size:12px;
+ color:#c8d5c9;line-height:1.5;
+}
 .repair-parts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
-.part{background:#303a40;border:1px solid #65737a;border-radius:10px;padding:12px 3px;font-size:11px;animation:appear .35s ease both}
+.part{
+ background:linear-gradient(145deg,#3b5655,#263d3d);
+ border:1px solid #80968a;border-radius:10px;padding:12px 3px;
+ font-size:11px;animation:appear .35s ease both;
+}
 @keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-.part.done{background:#304438;border-color:#7aa183;color:#d4ecd8}
-.part.wrong{border-color:#d16f61;animation:shake .3s}
+.part.done{background:#304d3d;border-color:#8fbd91;color:#e1f3d9}
+.part.wrong{border-color:#e17c61;animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .market-grid,.collection-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
-.offer,.collect{background:#2b3439;border:1px solid var(--line);border-radius:12px;padding:12px}
-.offer .emoji,.collect .emoji{font-size:40px;display:block;filter:drop-shadow(0 5px 4px #0008)}
-.offer b,.collect b{display:block;font-size:13px;margin:5px 0}
-.price{color:#e0bd7d;font-size:13px;font-weight:850}
+.offer,.collect{
+ background:linear-gradient(145deg,#304a49,#203638);
+ border:1px solid var(--line);border-radius:12px;padding:12px;
+ box-shadow:0 5px 13px #0003;
+}
+.offer .emoji,.collect .emoji{
+ font-size:40px;display:block;filter:drop-shadow(0 5px 4px #0008);
+}
+.offer b,.collect b{display:block;font-size:13px;margin:5px 0;color:var(--cream)}
+.price{color:#f1c47b;font-size:13px;font-weight:900}
 .smallbtn{width:100%;margin-top:9px;font-size:11px}
 .empty{text-align:center;padding:25px;color:var(--muted)}
-.footer{position:fixed;bottom:0;left:0;right:0;text-align:center;background:#171b1eef;border-top:1px solid #354047;padding:9px;font-size:10px;color:#829095;backdrop-filter:blur(10px)}
+.footer{
+ position:fixed;bottom:0;left:0;right:0;text-align:center;
+ background:#142426ed;border-top:1px solid #58716d;
+ padding:9px;font-size:10px;color:#a6b8ad;backdrop-filter:blur(10px);
+}
 .settings{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .settings button{flex:1}
-.toast{position:fixed;left:50%;bottom:65px;transform:translateX(-50%);background:#35443a;border:1px solid #76927a;padding:11px 16px;border-radius:12px;z-index:20;font-size:12px;opacity:0;pointer-events:none;transition:opacity .3s}
+.toast{
+ position:fixed;left:50%;bottom:65px;transform:translateX(-50%);
+ background:#315044;border:1px solid #9dc49c;padding:11px 16px;
+ border-radius:12px;z-index:20;font-size:12px;opacity:0;
+ pointer-events:none;transition:opacity .3s;box-shadow:0 5px 20px #0008;
+}
 .toast.show{opacity:1}
-@media(min-width:600px){.app{padding-top:22px}.object{min-height:270px}.item-art{font-size:140px}.market-grid,.collection-grid{grid-template-columns:repeat(3,1fr)}}
+.section-label{
+ color:var(--orange);font-size:10px;letter-spacing:2px;
+ font-weight:900;margin-bottom:5px;
+}
+@media(min-width:600px){
+ .app{padding-top:22px}.object{min-height:270px}
+ .item-art{font-size:140px}
+ .market-grid,.collection-grid{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top">
- <div class="brand">ВТОРАЯ ЖИЗНЬ<small>REALISTIC RESTORATION · 0.4</small></div>
+ <div class="brand">ВТОРАЯ ЖИЗНЬ<small>RETRO-FUTURE WORKSHOP · 0.5</small></div>
  <div class="money">🪙 <span id="coins">35</span></div>
 </header>
+
 <section class="stats">
  <div class="stat"><span>Продано вещей</span><b id="sales">0</b></div>
  <div class="stat"><span>В коллекции</span><b id="collectionCount">0</b></div>
  <div class="stat"><span>Уровень мастерской</span><b id="level">1</b></div>
 </section>
+
 <nav class="tabs">
  <button class="tab active" data-tab="work">🔧 Работа</button>
  <button class="tab" data-tab="market">🛒 Рынок</button>
@@ -95,243 +235,551 @@ h2{font-size:17px;margin:0 0 5px}
 </nav>
 <main id="screen"></main>
 </div>
+
 <div class="toast" id="toast"></div>
-<div class="footer">ВТОРАЯ ЖИЗНЬ · Восстанавливай. Улучшай. Открывай историю вещей.</div>
+<div class="footer">ВТОРАЯ ЖИЗНЬ · Винтажная техника. Новая жизнь. Будущее начинается здесь.</div>
+
 <script>
 (()=>{
 "use strict";
+
 const KEY="secondLifeSave",BACKUP="secondLifeBackup";
 const $=id=>document.getElementById(id);
+
 const catalog=[
-{id:"radio",name:"Старый радиоприёмник",emoji:"📻",buy:0,value:24,desc:"Потёртый корпус, пыль внутри и старые контакты."},
-{id:"watch",name:"Карманные часы",emoji:"⌚",buy:32,value:49,desc:"Механизм требует аккуратной работы."},
-{id:"camera",name:"Плёночный фотоаппарат",emoji:"📷",buy:45,value:68,desc:"Объектив загрязнён, затвор заедает."},
-{id:"lamp",name:"Настольная лампа",emoji:"💡",buy:28,value:44,desc:"Металл потускнел, проводка изношена."},
-{id:"vinyl",name:"Виниловый проигрыватель",emoji:"📀",buy:62,value:91,desc:"Пыльный корпус и повреждённый привод."},
-{id:"binoculars",name:"Старый бинокль",emoji:"🔭",buy:54,value:82,desc:"Линзы мутные, шарнир разболтан."},
-{id:"phone",name:"Ретро-телефон",emoji:"☎️",buy:38,value:61,desc:"Нужно очистить корпус и восстановить соединения."},
-{id:"clock",name:"Настенные часы",emoji:"🕰️",buy:75,value:112,desc:"Старинный механизм нуждается в настройке."},
-{id:"medal",name:"Коллекционная медаль",emoji:"🏅",buy:25,value:42,desc:"Потемневший металл скрывает детали чеканки."}
+{id:"radio",name:"Радиоприёмник 1964",emoji:"📻",buy:0,value:24,desc:"Винтажный радиоприёмник с деревянным корпусом и аналоговой шкалой."},
+{id:"watch",name:"Карманные часы",emoji:"⌚",buy:32,value:49,desc:"Механизм из прошлого века. Требует точной настройки."},
+{id:"camera",name:"Фотоаппарат 1968",emoji:"📷",buy:45,value:68,desc:"Старая плёночная камера с металлическим корпусом."},
+{id:"lamp",name:"Лампа Space Age",emoji:"💡",buy:28,value:44,desc:"Настольная лампа с характерными округлыми формами."},
+{id:"vinyl",name:"Виниловый проигрыватель",emoji:"📀",buy:62,value:91,desc:"Музыкальная техника эпохи больших пластинок."},
+{id:"binoculars",name:"Оптический бинокль",emoji:"🔭",buy:54,value:82,desc:"Сложная оптика и точная механика."},
+{id:"phone",name:"Ретро-телефон",emoji:"☎️",buy:38,value:61,desc:"Телефон с механическим диском и тяжёлым корпусом."},
+{id:"clock",name:"Часы Space Age",emoji:"🕰️",buy:75,value:112,desc:"Декоративные часы с необычным механизмом."},
+{id:"medal",name:"Золотая медаль",emoji:"🏅",buy:25,value:42,desc:"Коллекционная находка с потемневшей поверхностью."},
+{id:"robot",name:"Игрушечный робот 1972",emoji:"🤖",buy:95,value:145,desc:"Ретро-робот с механическими деталями и футуристичным дизайном."},
+{id:"radio2",name:"Космическое радио",emoji:"📡",buy:120,value:180,desc:"Редкая техника в стиле научной фантастики 70-х."},
+{id:"record",name:"Музыкальная приставка",emoji:"🎛️",buy:145,value:215,desc:"Старинный аудиопульт с аналоговыми регуляторами."}
 ];
-const defaults={coins:35,sales:0,marketItem:null,found:[],collection:[],upgrades:{tools:0,bench:0},activeTab:"work",version:4};
-function parse(raw){try{return JSON.parse(raw)||null}catch(e){return null}}
+
+const defaults={
+ coins:35,sales:0,marketItem:null,found:[],collection:[],
+ upgrades:{tools:0,bench:0},activeTab:"work",version:5
+};
+
+function parse(raw){
+ try{return JSON.parse(raw)||null}catch(e){return null}
+}
+
 function normalize(old){
  const s={...defaults,...(old||{})};
  s.coins=Number.isFinite(Number(s.coins))?Number(s.coins):35;
  s.sales=Number.isFinite(Number(s.sales))?Number(s.sales):0;
  s.upgrades={...defaults.upgrades,...(s.upgrades||{})};
+
  if(!Array.isArray(s.found))s.found=[];
  if(!Array.isArray(s.collection))s.collection=[];
+
+ if(!["work","market","collection"].includes(s.activeTab))s.activeTab="work";
+
  if(s.marketItem&&typeof s.marketItem==="object"){
   const item=s.marketItem;
-  const known=catalog.find(x=>x.id===item.id)||catalog[0];
-  s.marketItem={...known,...item};
+  const known=catalog.find(x=>x.id===item.id);
+  s.marketItem={...(known||{}),...item};
+
   s.marketItem.cleaned=!!s.marketItem.cleaned;
   s.marketItem.fixed=!!s.marketItem.fixed;
   s.marketItem.polish=Math.max(0,Number(s.marketItem.polish)||0);
-  s.marketItem.step=Math.max(0,Number(s.marketItem.step)||0);
   s.marketItem.cleanProgress=Math.max(0,Math.min(100,Number(s.marketItem.cleanProgress)||0));
+
+  // Сохраняем последовательность ремонта между открытиями экрана.
+  if(!Array.isArray(s.marketItem.repairOrder)){
+   s.marketItem.repairOrder=null;
+   s.marketItem.step=0;
+  }else{
+   s.marketItem.step=Math.max(0,Math.min(3,Number(s.marketItem.step)||0));
+  }
  }
- s.version=4;
+ s.version=5;
  return s;
 }
+
 let raw=parse(localStorage.getItem(KEY));
 let state=normalize(raw||parse(localStorage.getItem(BACKUP))||defaults);
 let soundOn=true,audio=null;
+
 function save(){
  try{
   const data=JSON.stringify(state);
   localStorage.setItem(BACKUP,data);
   localStorage.setItem(KEY,data);
- }catch(e){toast("Не удалось сохранить. Экспортируй резервную копию!")}
+ }catch(e){toast("Ошибка сохранения. Сделай экспорт!")}
 }
+
 function toast(msg){
- const el=$("toast");el.textContent=msg;el.classList.add("show");
- clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2200);
+ const el=$("toast");
+ el.textContent=msg;
+ el.classList.add("show");
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>el.classList.remove("show"),2200);
 }
+
 function sound(freq=500,duration=.08){
  if(!soundOn)return;
  try{
   audio=audio||new(window.AudioContext||window.webkitAudioContext)();
   const o=audio.createOscillator(),g=audio.createGain();
   o.frequency.value=freq;o.type="sine";g.gain.value=.045;
-  o.connect(g);g.connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.stop(audio.currentTime+duration);
+  o.connect(g);g.connect(audio.destination);
+  o.start();
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);
+  o.stop(audio.currentTime+duration);
  }catch(e){}
 }
-function quality(i){return Math.min(100,Math.round((i.cleaned?35:0)+(i.fixed?40:0)+Math.min(25,(i.polish||0)*8)))}
+
+function quality(i){
+ return Math.min(100,Math.round(
+  (i.cleaned?35:0)+(i.fixed?40:0)+Math.min(25,(i.polish||0)*8)
+ ));
+}
+
 function stats(){
- $("coins").textContent=state.coins;$("sales").textContent=state.sales;
+ $("coins").textContent=state.coins;
+ $("sales").textContent=state.sales;
  $("collectionCount").textContent=state.collection.length;
  $("level").textContent=1+Math.floor(state.sales/3)+Number(state.upgrades.bench||0);
 }
-function setTab(tab){state.activeTab=tab;save();render()}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
-function ensure(){if(!state.marketItem)state.marketItem={...catalog[0],cleaned:false,fixed:false,polish:0,step:0,cleanProgress:0}}
+
+function setTab(tab){
+ state.activeTab=tab;
+ save();
+ render();
+}
+
+document.querySelectorAll(".tab").forEach(b=>{
+ b.onclick=()=>setTab(b.dataset.tab);
+});
+
+function ensure(){
+ if(!state.marketItem){
+  state.marketItem={
+   ...catalog[0],cleaned:false,fixed:false,
+   polish:0,step:0,cleanProgress:0,repairOrder:null
+  };
+  save();
+ }
+}
+
 function render(){
  stats();
- document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.activeTab));
+ document.querySelectorAll(".tab").forEach(b=>{
+  b.classList.toggle("active",b.dataset.tab===state.activeTab);
+ });
  if(state.activeTab==="work")work();
  if(state.activeTab==="market")market();
  if(state.activeTab==="collection")collection();
 }
+
 function work(){
- ensure();const i=state.marketItem,q=quality(i);
+ ensure();
+ const i=state.marketItem,q=quality(i);
  const stage=!i.cleaned?"1 · Очистка":!i.fixed?"2 · Ремонт":i.polish<3?"3 · Полировка":"Готово к продаже";
+
  $("screen").innerHTML=`
  <section class="panel">
- <h2>Рабочее место</h2><div class="sub">${i.desc||"Верни старой вещи её ценность."}</div>
+ <div class="section-label">RETRO RESTORATION LAB</div>
+ <h2>Мастерская будущего</h2>
+ <div class="sub">${i.desc||"Верни старой вещи её ценность."}</div>
  <div class="stage">${stage}</div>
- <div class="workbench"><div class="shelf"></div>
+
+ <div class="workbench">
+ <div class="shelf"></div>
  <div class="object ${i.polish>=3?"finished":""}" id="object">
- <div class="item-art">${i.emoji||"📻"}</div>
- <div class="grime" style="opacity:${Math.max(.02,1-(i.cleanProgress||0)/100)}"></div>
- <div class="particles" id="particles"></div>
- <div class="object-label" id="objectLabel">${i.cleaned?"ПОВЕРХНОСТЬ ОЧИЩЕНА":"ПРОВОДИ ПАЛЬЦЕМ ПО ПРЕДМЕТУ"}</div>
+  <div class="item-art">${i.emoji||"📻"}</div>
+  <div class="grime" style="opacity:${Math.max(.02,1-(i.cleanProgress||0)/100)}"></div>
+  <div class="particles" id="particles"></div>
+  <div class="object-label" id="objectLabel">${i.cleaned?"ПОВЕРХНОСТЬ ОЧИЩЕНА":"ПРОВОДИ ПАЛЬЦЕМ ПО ПРЕДМЕТУ"}</div>
  </div>
- <div class="progress"><div class="progress-head"><span>Состояние предмета</span><b id="quality">${q}%</b></div><div class="bar"><div class="fill" id="qualityFill" style="width:${q}%"></div></div></div>
+ <div class="progress">
+  <div class="progress-head"><span>Состояние предмета</span><b id="quality">${q}%</b></div>
+  <div class="bar"><div class="fill" id="qualityFill" style="width:${q}%"></div></div>
  </div>
- <div class="tools"><div class="tool"><b>🧽</b>Очистка</div><div class="tool"><b>🔩</b>Ремонт</div><div class="tool"><b>✨</b>Полировка</div></div>
+ </div>
+
+ <div class="tools">
+  <div class="tool"><b>🧽</b>Очистка</div>
+  <div class="tool"><b>🔩</b>Ремонт</div>
+  <div class="tool"><b>✨</b>Полировка</div>
+ </div>
+
  <div class="notice" id="notice">${!i.cleaned?"Зажми предмет и води пальцем по поверхности.":!i.fixed?"Собери детали в правильном порядке.":"Отполируй предмет три раза."}</div>
  <div id="repairArea"></div>
+
  <div class="actions">
- <button class="action" id="repairBtn" ${!i.cleaned||i.fixed?"disabled":""}>🔧 Ремонт</button>
- <button class="action" id="polishBtn" ${!i.fixed||i.polish>=3?"disabled":""}>✨ Полировать</button>
- <button class="action primary" id="sellBtn" ${!i.cleaned||!i.fixed||i.polish<3?"disabled":""}>Продать · 🪙 ${i.value}</button>
+  <button class="action" id="repairBtn" ${!i.cleaned||i.fixed?"disabled":""}>🔧 Ремонт</button>
+  <button class="action" id="polishBtn" ${!i.fixed||i.polish>=3?"disabled":""}>✨ Полировать</button>
+  <button class="action primary" id="sellBtn" ${!i.cleaned||!i.fixed||i.polish<3?"disabled":""}>Продать · 🪙 ${i.value}</button>
  </div>
- <div class="recipe">Очисти поверхность, восстанови механизм и отполируй вещь. Чем выше качество, тем дороже продажа.</div>
+
+ <div class="recipe">Восстанови предмет в лаборатории. Очистка, ремонт и полировка повышают его качество и цену.</div>
  </section>`;
+
  cleanSetup(i);
  $("repairBtn").onclick=repair;
  $("polishBtn").onclick=polish;
  $("sellBtn").onclick=sell;
+
  if(i.cleaned&&!i.fixed)repair();
 }
+
 function particle(){
- const box=$("particles");if(!box)return;
+ const box=$("particles");
+ if(!box)return;
  for(let n=0;n<3;n++){
-  const p=document.createElement("i");p.className="particle";
-  p.style.left=(15+Math.random()*70)+"%";p.style.top=(35+Math.random()*45)+"%";
-  box.appendChild(p);setTimeout(()=>p.remove(),2100);
+  const p=document.createElement("i");
+  p.className="particle";
+  p.style.left=(15+Math.random()*70)+"%";
+  p.style.top=(35+Math.random()*45)+"%";
+  box.appendChild(p);
+  setTimeout(()=>p.remove(),2100);
  }
 }
+
 function cleanSetup(i){
- const obj=$("object");if(!obj||i.cleaned)return;
+ const obj=$("object");
+ if(!obj||i.cleaned)return;
  let active=false,last=0;
+
  const clean=()=>{
   if(!active)return;
-  const now=Date.now();if(now-last<28)return;last=now;
-  i.cleanProgress=Math.min(100,(i.cleanProgress||0)+2.5+Number(state.upgrades.tools||0)*.35);
+  const now=Date.now();
+  if(now-last<28)return;
+  last=now;
+
+  i.cleanProgress=Math.min(
+   100,(i.cleanProgress||0)+2.5+Number(state.upgrades.tools||0)*.35
+  );
+
   const grime=obj.querySelector(".grime");
   if(grime)grime.style.opacity=Math.max(.02,1-i.cleanProgress/100);
+
   $("quality").textContent=quality(i)+"%";
   $("qualityFill").style.width=quality(i)+"%";
+
   if(Math.random()>.45)particle();
-  if(i.cleanProgress>=100){i.cleaned=true;save();sound(780,.2);render();toast("Поверхность очищена!");}
+
+  if(i.cleanProgress>=100){
+   i.cleaned=true;
+   save();
+   sound(780,.2);
+   render();
+   toast("Поверхность очищена!");
+  }
  };
- obj.addEventListener("pointerdown",e=>{active=true;obj.setPointerCapture(e.pointerId);clean()});
+
+ obj.addEventListener("pointerdown",e=>{
+  active=true;
+  obj.setPointerCapture(e.pointerId);
+  clean();
+ });
  obj.addEventListener("pointermove",clean);
- ["pointerup","pointercancel","lostpointercapture"].forEach(x=>obj.addEventListener(x,()=>active=false));
+ ["pointerup","pointercancel","lostpointercapture"].forEach(x=>{
+  obj.addEventListener(x,()=>active=false);
+ });
 }
+
 function repair(){
- const i=state.marketItem;if(!i||!i.cleaned||i.fixed)return;
- const seq=[["Открыть корпус","Проверить контакты","Закрепить механизм"],["Снять крышку","Выровнять детали","Закрыть корпус"],["Открутить крепёж","Соединить провод","Проверить работу"]];
- const chosen=seq[catalog.findIndex(x=>x.id===i.id)%3];
+ const i=state.marketItem;
+ if(!i||!i.cleaned||i.fixed)return;
+
+ const seq=[
+  ["Открыть корпус","Проверить контакты","Закрепить механизм"],
+  ["Снять крышку","Выровнять детали","Закрыть корпус"],
+  ["Открутить крепёж","Соединить провод","Проверить работу"]
+ ];
+
+ const index=Math.max(0,catalog.findIndex(x=>x.id===i.id));
+ const chosen=seq[index%3];
+
+ // Для старого сохранения создаём последовательность один раз.
+ if(!Array.isArray(i.repairOrder)){
+  i.repairOrder=[...chosen].sort(()=>Math.random()-.5);
+  i.step=0;
+  save();
+ }
+
+ const order=i.repairOrder;
  let step=Number(i.step)||0;
- const order=[...chosen].sort(()=>Math.random()-.5);
  const area=$("repairArea");
- area.innerHTML='<div class="recipe"><b>Мини-игра: ремонт механизма</b><br>Выбирай операции в правильном порядке.</div><div class="repair-parts" id="parts"></div>';
+
+ area.innerHTML=
+ '<div class="recipe"><b>Мини-игра: ремонт механизма</b><br>Выбирай операции в правильном порядке.</div><div class="repair-parts" id="parts"></div>';
+
  const parts=$("parts");
+
  order.forEach(label=>{
-  const b=document.createElement("button");b.className="part";b.textContent="🔧 "+label;
+  const b=document.createElement("button");
+  b.className="part";
+  b.textContent="🔧 "+label;
+
+  if(chosen.indexOf(label)<step){
+   b.classList.add("done");
+   b.disabled=true;
+  }
+
   b.onclick=()=>{
    if(label===chosen[step]){
-    step++;i.step=step;b.classList.add("done");b.disabled=true;sound(650,.1);
-    if(step===3){i.fixed=true;i.step=3;save();sound(900,.3);render();toast("Ремонт завершён!");return}
+    step++;
+    i.step=step;
+    b.classList.add("done");
+    b.disabled=true;
+    sound(650,.1);
+
+    if(step===3){
+     i.fixed=true;
+     i.step=3;
+     save();
+     sound(900,.3);
+     render();
+     toast("Ремонт завершён!");
+     return;
+    }
    }else{
-    step=0;i.step=0;parts.querySelectorAll("button").forEach(x=>{x.disabled=false;x.classList.remove("done","wrong")});
-    b.classList.add("wrong");$("notice").textContent="Ошибка! Последовательность сброшена.";sound(150,.2);
+    step=0;
+    i.step=0;
+    parts.querySelectorAll("button").forEach(x=>{
+     x.disabled=false;
+     x.classList.remove("done","wrong");
+    });
+    b.classList.add("wrong");
+    $("notice").textContent="Ошибка! Последовательность сброшена.";
+    sound(150,.2);
    }
    save();
   };
+
   parts.appendChild(b);
  });
 }
+
 function polish(){
- const i=state.marketItem;if(!i||!i.fixed||i.polish>=3)return;
- i.polish=(Number(i.polish)||0)+1;save();sound(850,.15);
- render();const obj=$("object");
- if(obj){const s=document.createElement("i");s.className="spark";s.style.left="50%";s.style.top="45%";obj.appendChild(s);setTimeout(()=>s.remove(),800)}
+ const i=state.marketItem;
+ if(!i||!i.fixed||i.polish>=3)return;
+
+ i.polish=(Number(i.polish)||0)+1;
+ save();
+ sound(850,.15);
+ render();
+
+ const obj=$("object");
+ if(obj){
+  const s=document.createElement("i");
+  s.className="spark";
+  s.style.left="50%";
+  s.style.top="45%";
+  obj.appendChild(s);
+  setTimeout(()=>s.remove(),800);
+ }
+
  toast(i.polish>=3?"Реставрация завершена!":"Блеск усиливается · "+i.polish+"/3");
 }
+
 function sell(){
- const i=state.marketItem;if(!i||!i.cleaned||!i.fixed||i.polish<3)return;
- const q=quality(i),earned=Math.round((Number(i.value)||24)*(.75+q/400));
- state.coins+=earned;state.sales++;
- if(!state.collection.some(x=>x.id===i.id))state.collection.push({id:i.id,name:i.name,emoji:i.emoji,quality:q,earned});
- state.found.push(i.id);state.marketItem=null;save();render();sound(1000,.3);toast("Продано! +"+earned+" монет");
+ const i=state.marketItem;
+ if(!i||!i.cleaned||!i.fixed||i.polish<3)return;
+
+ const q=quality(i);
+ const earned=Math.round((Number(i.value)||24)*(.75+q/400));
+
+ state.coins+=earned;
+ state.sales++;
+
+ if(!state.collection.some(x=>x.id===i.id)){
+  state.collection.push({
+   id:i.id,name:i.name,emoji:i.emoji,quality:q,earned
+  });
+ }
+
+ state.found.push(i.id);
+ state.marketItem=null;
+ save();
+ render();
+ sound(1000,.3);
+ toast("Продано! +"+earned+" монет");
 }
+
 function market(){
  const offers=catalog.filter(x=>x.id!=="radio"||state.sales>0);
+
  $("screen").innerHTML=`
- <section class="panel"><h2>Барахолка</h2><div class="sub">Находи забытые вещи, возвращай им ценность и продавай коллекционерам.</div><div class="market-grid" id="offers"></div></section>
- <section class="panel"><h2>Улучшения мастерской</h2>
- <div class="offer"><b>🧰 Инструменты · уровень ${state.upgrades.tools||0}</b><div class="sub">Ускоряют очистку.</div><div class="price">${50+(state.upgrades.tools||0)*35} 🪙</div><button class="smallbtn" id="toolsBuy">Улучшить инструменты</button></div>
- <div class="offer" style="margin-top:9px"><b>🪚 Верстак · уровень ${state.upgrades.bench||0}</b><div class="sub">Повышает уровень мастерской.</div><div class="price">${80+(state.upgrades.bench||0)*50} 🪙</div><button class="smallbtn" id="benchBuy">Улучшить верстак</button></div>
- <div class="notice" id="marketNotice"></div></section>
- <section class="panel"><h2>Звук и сохранения</h2><div class="settings">
- <button class="smallbtn" id="soundBtn">🔊 Звук: включён</button>
- <button class="smallbtn" id="exportBtn">📦 Экспорт сохранения</button>
- <button class="smallbtn" id="importBtn">📥 Импорт сохранения</button>
- </div><input id="saveFile" type="file" accept=".json,application/json" style="display:none"><div class="sub" style="margin-top:9px">Сохраняй резервный файл в приложении «Файлы» или «Заметки».</div></section>`;
+ <section class="panel">
+  <div class="section-label">VINTAGE EXCHANGE</div>
+  <h2>Рынок находок</h2>
+  <div class="sub">Ищи технику 60–70-х годов, редкие предметы и необычные устройства из альтернативного будущего.</div>
+  <div class="market-grid" id="offers"></div>
+ </section>
+
+ <section class="panel">
+  <div class="section-label">UPGRADE SYSTEM</div>
+  <h2>Улучшения мастерской</h2>
+
+  <div class="offer">
+   <b>🧰 Инструменты · уровень ${state.upgrades.tools||0}</b>
+   <div class="sub">Ускоряют очистку.</div>
+   <div class="price">${50+(state.upgrades.tools||0)*35} 🪙</div>
+   <button class="smallbtn" id="toolsBuy">Улучшить инструменты</button>
+  </div>
+
+  <div class="offer" style="margin-top:9px">
+   <b>🪚 Верстак · уровень ${state.upgrades.bench||0}</b>
+   <div class="sub">Повышает уровень мастерской.</div>
+   <div class="price">${80+(state.upgrades.bench||0)*50} 🪙</div>
+   <button class="smallbtn" id="benchBuy">Улучшить верстак</button>
+  </div>
+
+  <div class="notice" id="marketNotice"></div>
+ </section>
+
+ <section class="panel">
+  <h2>Звук и сохранения</h2>
+  <div class="settings">
+   <button class="smallbtn" id="soundBtn">🔊 Звук: включён</button>
+   <button class="smallbtn" id="exportBtn">📦 Экспорт сохранения</button>
+   <button class="smallbtn" id="importBtn">📥 Импорт сохранения</button>
+  </div>
+  <input id="saveFile" type="file" accept=".json,application/json" style="display:none">
+  <div class="sub" style="margin-top:9px">Сохраняй резервный файл в приложении «Файлы» или «Заметки».</div>
+ </section>`;
+
  const box=$("offers");
+
  offers.forEach(item=>{
-  const d=document.createElement("div");d.className="offer";
-  d.innerHTML=`<div class="emoji">${item.emoji}</div><b>${item.name}</b><div class="sub">${item.desc}</div><div class="price">${item.buy} 🪙</div><button class="smallbtn">Купить</button>`;
-  const b=d.querySelector("button");b.disabled=!!state.marketItem||state.coins<item.buy;
-  b.textContent=state.marketItem?"Заверши работу":state.coins<item.buy?"Не хватает монет":"Купить предмет";
-  b.onclick=()=>{if(state.marketItem||state.coins<item.buy)return;state.coins-=item.buy;state.marketItem={...item,cleaned:false,fixed:false,polish:0,step:0,cleanProgress:0};save();setTab("work")};
+  const d=document.createElement("div");
+  d.className="offer";
+  d.innerHTML=`
+   <div class="emoji">${item.emoji}</div>
+   <b>${item.name}</b>
+   <div class="sub">${item.desc}</div>
+   <div class="price">${item.buy} 🪙</div>
+   <button class="smallbtn">Купить</button>`;
+
+  const b=d.querySelector("button");
+  b.disabled=!!state.marketItem||state.coins<item.buy;
+  b.textContent=state.marketItem?"Заверши работу":
+   state.coins<item.buy?"Не хватает монет":"Купить предмет";
+
+  b.onclick=()=>{
+   if(state.marketItem||state.coins<item.buy)return;
+
+   state.coins-=item.buy;
+   state.marketItem={
+    ...item,cleaned:false,fixed:false,
+    polish:0,step:0,cleanProgress:0,repairOrder:null
+   };
+   save();
+   setTab("work");
+  };
+
   box.appendChild(d);
  });
+
  $("toolsBuy").onclick=()=>upgrade("tools");
  $("benchBuy").onclick=()=>upgrade("bench");
- $("soundBtn").onclick=()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊 Звук: включён":"🔇 Звук: выключен";sound()};
+
+ $("soundBtn").onclick=()=>{
+  soundOn=!soundOn;
+  $("soundBtn").textContent=soundOn?"🔊 Звук: включён":"🔇 Звук: выключен";
+  sound();
+ };
+
  $("exportBtn").onclick=exportSave;
  $("importBtn").onclick=()=>$("saveFile").click();
  $("saveFile").onchange=importSave;
 }
+
 function upgrade(type){
- const level=Number(state.upgrades[type])||0,cost=type==="tools"?50+level*35:80+level*50;
- if(state.coins<cost){$("marketNotice").textContent="Недостаточно монет.";return}
- state.coins-=cost;state.upgrades[type]=level+1;save();render();toast("Мастерская улучшена!");
+ const level=Number(state.upgrades[type])||0;
+ const cost=type==="tools"?50+level*35:80+level*50;
+
+ if(state.coins<cost){
+  $("marketNotice").textContent="Недостаточно монет.";
+  return;
+ }
+
+ state.coins-=cost;
+ state.upgrades[type]=level+1;
+ save();
+ render();
+ toast("Мастерская улучшена!");
 }
+
 function exportSave(){
- save();const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="vtoraya-zhizn-save.json";a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1500);toast("Резервная копия подготовлена");
+ save();
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="vtoraya-zhizn-save.json";
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+ toast("Резервная копия подготовлена");
 }
+
 function importSave(e){
- const file=e.target.files[0];if(!file)return;
+ const file=e.target.files[0];
+ if(!file)return;
+
  const reader=new FileReader();
+
  reader.onload=()=>{
   const data=parse(reader.result);
-  if(!data||typeof data!=="object"){toast("Файл сохранения не распознан");return}
-  state=normalize(data);save();render();toast("Сохранение восстановлено!");
+
+  if(!data||typeof data!=="object"){
+   toast("Файл сохранения не распознан");
+   return;
+  }
+
+  state=normalize(data);
+  save();
+  render();
+  toast("Сохранение восстановлено!");
  };
- reader.readAsText(file);e.target.value="";
+
+ reader.readAsText(file);
+ e.target.value="";
 }
+
 function collection(){
  const list=state.collection;
- $("screen").innerHTML=`<section class="panel"><h2>Коллекция восстановленных вещей</h2><div class="sub">История предметов, которым ты подарил вторую жизнь.</div>${list.length?'<div class="collection-grid" id="collectionGrid"></div>':'<div class="empty">🏆<br><br>Коллекция пока пуста.<br>Восстанови первую вещь!</div>'}</section>`;
+
+ $("screen").innerHTML=`
+ <section class="panel">
+  <div class="section-label">PERSONAL ARCHIVE</div>
+  <h2>Коллекция восстановленных вещей</h2>
+  <div class="sub">История предметов, которым ты подарил вторую жизнь.</div>
+  ${list.length?
+   '<div class="collection-grid" id="collectionGrid"></div>':
+   '<div class="empty">🏆<br><br>Коллекция пока пуста.<br>Восстанови первую вещь!</div>'}
+ </section>`;
+
  const grid=$("collectionGrid");
+
  if(grid)list.forEach(i=>{
-  const d=document.createElement("div");d.className="collect";
-  d.innerHTML=`<div class="emoji">${i.emoji||"🧰"}</div><b>${i.name||"Восстановленная вещь"}</b><div class="sub">Качество: ${i.quality||"—"}%</div><div class="price">Продано за ${i.earned||0} 🪙</div>`;
+  const d=document.createElement("div");
+  d.className="collect";
+  d.innerHTML=`
+   <div class="emoji">${i.emoji||"🧰"}</div>
+   <b>${i.name||"Восстановленная вещь"}</b>
+   <div class="sub">Качество: ${i.quality||"—"}%</div>
+   <div class="price">Продано за ${i.earned||0} 🪙</div>`;
   grid.appendChild(d);
  });
 }
+
+// Сохраняем состояние в старом формате ключей.
+// Существующий прогресс 0.4 автоматически переносится в 0.5.
 save();
 render();
+
 })();
 </script>
 </body>
