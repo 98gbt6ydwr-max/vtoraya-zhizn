@@ -3,125 +3,112 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#171b19">
-<title>Вторая жизнь 0.5 — Retro Future</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111a1b">
+<title>FIX & FLIP — Restoration Simulator</title>
 <style>
 :root{
- --bg:#171b19;--panel:#222925;--panel2:#2b332d;--cream:#eee4c9;
- --muted:#a9aa91;--gold:#e5ad4b;--orange:#c97936;--teal:#65d5c2;
- --olive:#78865b;--line:#485044;--red:#d56d58;--shadow:0 12px 30px #0006;
+ --bg:#111a1b;--panel:#1b2929;--panel2:#223333;--panel3:#293d3b;
+ --text:#f2ead8;--muted:#aab8ad;--gold:#eab85b;--teal:#72d7c3;
+ --orange:#d9824c;--red:#d66c61;--line:#405653;--shadow:0 12px 30px #0005;
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:
- radial-gradient(ellipse at 50% -15%,#48533c 0%,transparent 55%),
- linear-gradient(145deg,#171b19,#101411);
- color:var(--cream);font-family:Arial,system-ui,sans-serif;min-height:100vh;
-}
-button{font:inherit;cursor:pointer}
-.app{max-width:560px;margin:auto;min-height:100vh;padding:14px 13px 35px}
-header{padding:10px 4px 17px}
-.brand{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.logo{font-size:11px;letter-spacing:3px;color:var(--teal);font-weight:bold}
-h1{font-size:25px;line-height:1.05;margin:6px 0;color:var(--cream);letter-spacing:-.7px}
-.subtitle{font-size:11px;color:var(--muted);letter-spacing:1.8px;text-transform:uppercase}
-.version{border:1px solid var(--gold);color:var(--gold);padding:6px 9px;border-radius:4px;font-size:10px;letter-spacing:1px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.stat{background:linear-gradient(145deg,#30382f,#202722);border:1px solid var(--line);border-radius:9px;padding:12px 10px;box-shadow:var(--shadow)}
-.stat small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}
-.stat strong{display:block;font-size:21px;color:var(--gold);margin-top:5px}
-.stat:nth-child(2) strong{color:var(--teal)}
-.stat:nth-child(3) strong{color:var(--cream)}
-.levelbox{background:#202722;border:1px solid var(--line);padding:10px 12px;border-radius:8px;margin-bottom:14px}
-.levelrow{display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px;color:var(--muted)}
-.progress{height:6px;background:#111713;border-radius:10px;overflow:hidden}
-.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--olive),var(--teal));width:0%;transition:width .3s}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:15px 0}
-.tab{background:#222923;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:11px 3px;font-size:11px}
-.tab.active{background:var(--gold);color:#241b10;border-color:var(--gold);font-weight:bold}
-.panel{background:linear-gradient(150deg,#29312b,#1d241f);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.section-title h2{font-size:15px;letter-spacing:1px;text-transform:uppercase;margin:0}
-.kicker{font-size:9px;color:var(--teal);letter-spacing:2px;text-transform:uppercase}
-.workshop{
- position:relative;overflow:hidden;min-height:230px;border-radius:10px;
- background:
- radial-gradient(ellipse at 50% 40%,#52604a 0%,transparent 55%),
- linear-gradient(145deg,#343c32,#171e1a);
- border:1px solid #667052;padding:15px;
-}
-.workshop:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
- background:repeating-linear-gradient(0deg,transparent 0 4px,#c7d7a5 5px,transparent 6px 9px)}
-.workshop:after{content:"";position:absolute;inset:0;pointer-events:none;
- background:linear-gradient(110deg,transparent 35%,#fff1 50%,transparent 65%);
- animation:scan 8s linear infinite}
+html{background:var(--bg);color-scheme:dark}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#34504a 0%,transparent 48%),linear-gradient(145deg,#111a1b,#0c1213);color:var(--text);font-family:Inter,Arial,system-ui,sans-serif}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.38;cursor:not-allowed}
+.app{width:min(100%,620px);margin:auto;padding:calc(12px + env(safe-area-inset-top)) 13px calc(28px + env(safe-area-inset-bottom))}
+header{padding:8px 3px 12px}
+.brand{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.brandmark{font-size:10px;letter-spacing:3px;color:var(--teal);font-weight:900}
+h1{font-size:clamp(25px,7vw,34px);line-height:1;margin:7px 0 5px;letter-spacing:-1.3px}
+.tagline{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.edition{border:1px solid #987b42;color:var(--gold);padding:7px 9px;border-radius:6px;font-size:10px;letter-spacing:1px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}
+.stat{background:linear-gradient(145deg,#293b37,#1a2928);border:1px solid var(--line);border-radius:10px;padding:11px 9px;box-shadow:var(--shadow);min-width:0}
+.stat small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:1px}
+.stat strong{display:block;font-size:clamp(17px,5vw,22px);color:var(--gold);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat:nth-child(2) strong{color:var(--teal)}.stat:nth-child(3) strong{color:var(--text)}
+.levelbox{background:#1b2929;border:1px solid var(--line);padding:10px 12px;border-radius:9px}
+.levelrow{display:flex;justify-content:space-between;gap:8px;font-size:10px;margin-bottom:8px;color:var(--muted)}
+.progress{height:7px;background:#0d1515;border-radius:10px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--gold),var(--teal));transition:width .3s}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+.tab{background:#1b2929;border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:11px 3px;font-size:10px;font-weight:700}
+.tab.active{background:var(--gold);border-color:var(--gold);color:#241b10}
+.panel{background:linear-gradient(150deg,#233431,#192625);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:11px;box-shadow:var(--shadow)}
+.section{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.section h2{font-size:14px;letter-spacing:1px;text-transform:uppercase;margin:0}
+.kicker{font-size:9px;color:var(--teal);letter-spacing:1.6px;text-transform:uppercase;white-space:nowrap}
+.scene{position:relative;overflow:hidden;min-height:245px;border:1px solid #61776b;border-radius:11px;padding:14px;background:radial-gradient(ellipse at 50% 40%,#536b55 0%,transparent 56%),linear-gradient(145deg,#35483e,#172321)}
+.scene:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background:repeating-linear-gradient(0deg,transparent 0 4px,#d8e6c6 5px,transparent 6px 9px)}
+.scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#fff1 50%,transparent 65%);animation:scan 9s linear infinite}
 @keyframes scan{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-.worktop{display:flex;justify-content:space-between;position:relative;z-index:1}
-.worktop span{font-size:9px;letter-spacing:2px;color:var(--teal)}
-.object-area{height:130px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
-.art{font-size:82px;filter:drop-shadow(0 10px 8px #0009);transition:.3s;animation:float 3s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.art.cleaning{animation:shake .18s infinite}
-@keyframes shake{0%{transform:translateX(-2px) rotate(-2deg)}100%{transform:translateX(2px) rotate(2deg)}}
-.object-name{position:relative;z-index:1;text-align:center;font-weight:bold;font-size:15px}
-.object-desc{position:relative;z-index:1;text-align:center;font-size:10px;color:var(--muted);margin-top:5px}
-.work-meta{display:flex;justify-content:space-between;gap:8px;margin:12px 0 6px;font-size:11px;color:var(--muted)}
-.grimebar{height:9px;border-radius:10px;background:#111713;overflow:hidden;border:1px solid #59634e}
-.grimebar span{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));width:100%;transition:width .15s}
-.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.btn{border:1px solid var(--line);background:#333d33;color:var(--cream);padding:12px 9px;border-radius:7px;font-size:12px;font-weight:bold}
-.btn.primary{background:var(--gold);color:#241a0d;border-color:var(--gold)}
-.btn.teal{background:#24564e;border-color:#4b9e8e;color:#e5fff7}
-.btn.danger{background:#542d27;border-color:#9c5545}
-.btn:disabled{opacity:.35;cursor:not-allowed}
+.scene-top,.scene-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:8px;font-size:9px;letter-spacing:1.5px;color:#b9e8d8;text-transform:uppercase}
+.object{height:135px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.object-icon{font-size:86px;filter:drop-shadow(0 13px 9px #0009);animation:float 3s ease-in-out infinite;transition:filter .25s,transform .25s}
+.object-icon.working{animation:jiggle .16s infinite}
+.object-icon.shine{filter:brightness(1.7) drop-shadow(0 0 20px var(--gold))}
+@keyframes float{50%{transform:translateY(-6px)}}@keyframes jiggle{0%{transform:translateX(-2px) rotate(-2deg)}100%{transform:translateX(2px) rotate(2deg)}}
+.object-name{position:relative;z-index:1;text-align:center;font-weight:800;font-size:16px}
+.object-desc{position:relative;z-index:1;text-align:center;font-size:10px;color:#d0d7c5;margin-top:5px}
+.meta{display:flex;justify-content:space-between;gap:8px;margin:12px 0 6px;font-size:11px;color:var(--muted)}
+.meter{height:9px;border-radius:10px;background:#0d1515;overflow:hidden;border:1px solid #52645a}
+.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width .15s}
+.btn{border:1px solid var(--line);background:#304541;color:var(--text);padding:12px 10px;border-radius:8px;font-size:11px;font-weight:800}
+.btn.primary{background:var(--gold);color:#251c10;border-color:var(--gold)}
+.btn.teal{background:#24594f;border-color:#4c9f8c;color:#e5fff7}
+.btn.ghost{background:#1b2929}
+.btn.danger{background:#542d2a;border-color:#99584e}
 .btn.full{width:100%;margin-top:8px}
+.btn.small{padding:9px 7px;font-size:10px}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .hint{font-size:11px;color:var(--muted);line-height:1.5;margin:10px 0 0}
-.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
-.mini{background:#19211c;border:1px solid var(--line);border-radius:7px;padding:10px 5px;text-align:center}
-.mini button{width:100%;border:0;background:transparent;color:var(--cream);font-size:19px;padding:4px}
-.mini small{display:block;color:var(--muted);font-size:9px}
-.mini.correct{border-color:var(--teal);background:#21453c}
-.mini.wrong{border-color:var(--red);animation:shake .15s}
-.item-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.item-card{background:#19211c;border:1px solid var(--line);border-radius:9px;padding:12px;min-width:0}
-.item-card.locked{opacity:.55}
-.item-icon{font-size:36px;text-align:center;margin:5px}
-.item-card h3{font-size:12px;margin:7px 0 5px}
-.item-card p{font-size:10px;color:var(--muted);line-height:1.4;min-height:28px;margin:0 0 9px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.card{background:#142120;border:1px solid var(--line);border-radius:10px;padding:11px;min-width:0}
+.card.locked{opacity:.48}
+.card-icon{text-align:center;font-size:38px;margin:3px 0 7px}
+.card h3{font-size:12px;margin:5px 0}
+.card p{font-size:10px;color:var(--muted);line-height:1.4;min-height:29px;margin:0 0 8px}
 .price{font-size:11px;color:var(--gold);margin:7px 0}
-.item-card .btn{width:100%;padding:10px 5px;font-size:10px}
-.contract{border:1px solid #7d7651;background:linear-gradient(130deg,#39392b,#252c24);border-radius:9px;padding:14px}
-.contract-label{font-size:9px;letter-spacing:2px;color:var(--gold)}
-.contract h3{font-size:17px;margin:9px 0 5px}
-.contract p{font-size:11px;color:var(--muted);line-height:1.5}
-.reward{color:var(--teal);font-weight:bold;font-size:13px}
-.collection-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.collection-row:last-child{border:0}
-.collection-row .emoji{font-size:30px;width:42px;text-align:center}
-.collection-row .details{flex:1;min-width:0}
-.collection-row strong{font-size:12px}
-.collection-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.card .btn{width:100%;padding:10px 5px;font-size:10px}
+.pill{display:inline-block;border:1px solid #65766b;color:var(--muted);border-radius:99px;padding:3px 7px;font-size:9px}
+.pill.rare{border-color:#6e9a8b;color:#9be2cc}.pill.epic{border-color:#a48a56;color:#f1ca79}.pill.legend{border-color:#b66c58;color:#f09a7d}
 .empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:12px;line-height:1.6}
+.empty .big{font-size:48px;margin-bottom:8px}
+.repair-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.repair-cell{background:#142120;border:1px solid var(--line);border-radius:8px;text-align:center;padding:8px 3px}
+.repair-cell button{background:transparent;border:0;color:var(--text);font-size:23px;width:100%;padding:3px}
+.repair-cell small{font-size:9px;color:var(--muted)}
+.repair-cell.done{background:#21473e;border-color:var(--teal)}
+.repair-cell.bad{border-color:var(--red);animation:jiggle .15s}
+.task-list{display:grid;gap:7px}
+.task{display:flex;align-items:center;gap:10px;background:#142120;border:1px solid var(--line);border-radius:9px;padding:10px}
+.task .emoji{font-size:26px;width:34px;text-align:center}
+.task .body{flex:1;min-width:0}.task strong{font-size:11px}.task small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.task .reward{color:var(--teal);font-size:11px;font-weight:800;white-space:nowrap}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row .emoji{font-size:29px;width:40px;text-align:center}.row .details{flex:1;min-width:0}.row strong{font-size:11px}.row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.quality{color:var(--teal)}
 .settings{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .settings .btn{font-size:10px}
-.footer{text-align:center;color:#727b6c;font-size:9px;letter-spacing:2px;margin:22px 0}
-.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--cream);color:#1b211b;padding:12px 17px;border-radius:7px;font-size:12px;font-weight:bold;z-index:10;transition:.25s;max-width:90%;text-align:center}
+.footer{text-align:center;color:#71847a;font-size:9px;letter-spacing:2px;margin:20px 0}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--text);color:#182321;padding:12px 16px;border-radius:8px;font-size:12px;font-weight:800;z-index:20;transition:.22s;max-width:92%;text-align:center;box-shadow:var(--shadow)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.spark{position:absolute;pointer-events:none;color:var(--gold);font-size:18px;animation:spark .7s forwards}
+.spark{position:absolute;pointer-events:none;color:var(--gold);font-size:18px;animation:spark .7s forwards;z-index:5}
 @keyframes spark{to{transform:translateY(-45px) scale(.2);opacity:0}}
-.polish-flash{animation:flash .45s}
-@keyframes flash{50%{filter:brightness(2.2) drop-shadow(0 0 18px var(--gold))}}
 .hidden{display:none!important}
-@media(min-width:500px){.app{padding-top:22px}.workshop{min-height:250px}.object-area{height:145px}}
+.notice{border:1px solid #7e704b;background:#353526;border-radius:9px;padding:11px;font-size:10px;color:#e9d8a9;line-height:1.5;margin-bottom:10px}
+.badge{font-size:9px;color:var(--teal);letter-spacing:1px}
+@media(min-width:520px){.app{padding-top:22px}.scene{min-height:265px}.object{height:150px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
  <div class="brand">
-  <div><div class="logo">SECOND LIFE LAB</div><h1>Вторая жизнь</h1><div class="subtitle">Retro-Future Restoration</div></div>
-  <div class="version">V 0.5</div>
+  <div><div class="brandmark">FIX & FLIP • RESTORATION LAB</div><h1>FIX & FLIP</h1><div class="tagline">Restore. Collect. Profit.</div></div>
+  <div class="edition">EDITION 1.0</div>
  </div>
  <div class="stats">
   <div class="stat"><small>Баланс</small><strong id="coins">35 ◈</strong></div>
@@ -129,517 +116,439 @@ h1{font-size:25px;line-height:1.05;margin:6px 0;color:var(--cream);letter-spacin
   <div class="stat"><small>Репутация</small><strong id="rep">0</strong></div>
  </div>
  <div class="levelbox">
-  <div class="levelrow"><span id="levelText">МАСТЕРСКАЯ · УРОВЕНЬ 1</span><span id="levelProgress">0 / 3</span></div>
+  <div class="levelrow"><span id="levelText">МАСТЕРСКАЯ · УРОВЕНЬ 1</span><span id="levelProgress">0 / 100 XP</span></div>
   <div class="progress"><span id="levelBar"></span></div>
  </div>
 </header>
-
 <nav class="tabs">
  <button class="tab active" data-tab="work">Мастерская</button>
- <button class="tab" data-tab="market">Барахолка</button>
+ <button class="tab" data-tab="market">Рынок</button>
  <button class="tab" data-tab="orders">Заказы</button>
- <button class="tab" data-tab="collection">Коллекция</button>
+ <button class="tab" data-tab="collection">Архив</button>
 </nav>
-
 <main id="content"></main>
-
-<div class="panel">
- <div class="section-title"><h2>Система лаборатории</h2><span class="kicker">CONTROL</span></div>
+<section class="panel">
+ <div class="section"><h2>Система лаборатории</h2><span class="kicker">CONTROL</span></div>
  <div class="settings">
-  <button class="btn" id="soundBtn">🔊 Звук: ВКЛ</button>
-  <button class="btn" id="dailyBtn">🎁 Дневной бонус</button>
-  <button class="btn" id="exportBtn">Экспорт сохранения</button>
-  <button class="btn" id="importBtn">Импорт сохранения</button>
+  <button class="btn ghost" id="soundBtn">🔊 Звук: ВКЛ</button>
+  <button class="btn ghost" id="dailyBtn">🎁 Дневной бонус</button>
+  <button class="btn ghost" id="exportBtn">Экспорт сохранения</button>
+  <button class="btn ghost" id="importBtn">Импорт сохранения</button>
  </div>
  <input type="file" id="importFile" accept=".json,application/json" class="hidden">
- <p class="hint">Прогресс сохраняется автоматически на этом устройстве. Для переноса на другое устройство используй экспорт JSON.</p>
+ <p class="hint">Автосохранение включено. Экспортируй JSON перед очисткой данных браузера или переносом на другое устройство.</p>
+</section>
+<div class="footer">FIX & FLIP • RESTORE. COLLECT. PROFIT.</div>
 </div>
-<div class="footer">SECOND LIFE LAB · EST. 1974 · FUTURE IS REPAIR</div>
-</div>
-<div class="toast" id="toast"></div>
-
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
 
-const KEY="secondLifeSave";
-const BACKUP="secondLifeBackup";
+/*
+ FIX & FLIP 1.0
+ Save compatibility:
+ - Reads secondLifeSave and secondLifeBackup (v0.1–0.5)
+ - Keeps legacy progress, active restoration, collection, upgrades and daily claim
+ - Writes new save under fixFlipSave + fixFlipBackup
+ - Legacy keys are not deleted
+*/
+
+const SAVE_KEY="fixFlipSave";
+const BACKUP_KEY="fixFlipBackup";
+const LEGACY_KEYS=["secondLifeSave","secondLifeBackup"];
 
 const CATALOG=[
- {id:"radio",name:"Радиоприёмник",icon:"📻",price:0,value:24,level:1,rarity:"Обычный",desc:"Старый радиоприёмник с тёплым аналоговым звуком."},
- {id:"watch",name:"Карманные часы",icon:"⌚",price:28,value:48,level:1,rarity:"Обычный",desc:"Механизм остановился, но корпус ещё можно спасти."},
- {id:"camera",name:"Плёночная камера",icon:"📷",price:42,value:70,level:2,rarity:"Редкий",desc:"Классическая камера с металлическим корпусом."},
- {id:"lamp",name:"Настольная лампа",icon:"💡",price:48,value:78,level:2,rarity:"Редкий",desc:"Светильник в стиле космической эры."},
- {id:"vinyl",name:"Виниловый проигрыватель",icon:"📀",price:65,value:105,level:3,rarity:"Редкий",desc:"Аналоговая техника для настоящих меломанов."},
- {id:"binoculars",name:"Бинокль",icon:"🔭",price:72,value:118,level:3,rarity:"Редкий",desc:"Оптика для наблюдений за далёкими мирами."},
- {id:"phone",name:"Ретро-телефон",icon:"☎️",price:90,value:145,level:4,rarity:"Ценный",desc:"Тяжёлый телефон с характерным механизмом."},
- {id:"clock",name:"Настенные часы",icon:"🕰️",price:110,value:175,level:4,rarity:"Ценный",desc:"Большие часы с непростым часовым механизмом."},
- {id:"medal",name:"Коллекционная медаль",icon:"🏅",price:125,value:205,level:5,rarity:"Ценный",desc:"Редкий предмет с историей."},
- {id:"cassette",name:"Кассетный плеер",icon:"🎧",price:155,value:245,level:6,rarity:"Элитный",desc:"Портативная музыка из другой эпохи."},
- {id:"robot",name:"Робот-ассистент",icon:"🤖",price:195,value:310,level:7,rarity:"Элитный",desc:"Экспериментальная электроника будущего."}
+ {id:"radio",name:"Радиоприёмник",icon:"📻",cost:0,value:38,level:1,rarity:"Обычный",desc:"Аналоговый приёмник с тёплым звучанием.",kind:"electronics"},
+ {id:"watch",name:"Карманные часы",icon:"⌚",cost:28,value:58,level:1,rarity:"Обычный",desc:"Механизм остановился, корпус ещё можно спасти.",kind:"collectible"},
+ {id:"camera",name:"Плёночная камера",icon:"📷",cost:42,value:82,level:2,rarity:"Редкий",desc:"Металлический корпус и точная оптика.",kind:"electronics"},
+ {id:"lamp",name:"Настольная лампа",icon:"💡",cost:48,value:91,level:2,rarity:"Редкий",desc:"Светильник эпохи космического дизайна.",kind:"decor"},
+ {id:"vinyl",name:"Виниловый проигрыватель",icon:"📀",cost:65,value:125,level:3,rarity:"Редкий",desc:"Поворотный механизм требует настройки.",kind:"electronics"},
+ {id:"binoculars",name:"Бинокль",icon:"🔭",cost:72,value:138,level:3,rarity:"Редкий",desc:"Оптика для наблюдений за дальними мирами.",kind:"optics"},
+ {id:"phone",name:"Ретро-телефон",icon:"☎️",cost:90,value:168,level:4,rarity:"Ценный",desc:"Тяжёлый корпус и пружинный набор.",kind:"electronics"},
+ {id:"clock",name:"Настенные часы",icon:"🕰️",cost:110,value:198,level:4,rarity:"Ценный",desc:"Большой часовой механизм с характером.",kind:"decor"},
+ {id:"medal",name:"Коллекционная медаль",icon:"🏅",cost:125,value:232,level:5,rarity:"Ценный",desc:"Редкий экземпляр с историей.",kind:"collectible"},
+ {id:"cassette",name:"Кассетный плеер",icon:"🎧",cost:155,value:278,level:6,rarity:"Элитный",desc:"Портативная музыка другой эпохи.",kind:"electronics"},
+ {id:"robot",name:"Робот-ассистент",icon:"🤖",cost:195,value:350,level:7,rarity:"Элитный",desc:"Экспериментальная электроника будущего.",kind:"electronics"},
+ {id:"typewriter",name:"Печатная машинка",icon:"⌨️",cost:215,value:385,level:7,rarity:"Элитный",desc:"Сотни деталей и точный ход клавиш.",kind:"collectible"},
+ {id:"jukebox",name:"Мини-джукбокс",icon:"🎶",cost:260,value:465,level:8,rarity:"Элитный",desc:"Музыкальный автомат с ламповым усилителем.",kind:"electronics"},
+ {id:"telescope",name:"Астрономический телескоп",icon:"🔭",cost:295,value:520,level:9,rarity:"Элитный",desc:"Требует юстировки и деликатной чистки.",kind:"optics"},
+ {id:"gramophone",name:"Старинный граммофон",icon:"📯",cost:340,value:610,level:10,rarity:"Легендарный",desc:"Коллекционная акустика с ручным приводом.",kind:"collectible"},
+ {id:"helmet",name:"Космический шлем",icon:"🪖",cost:390,value:690,level:11,rarity:"Легендарный",desc:"Ретрофутуристический экспонат.",kind:"collectible"},
+ {id:"cameraPro",name:"Кинокамера",icon:"🎥",cost:440,value:780,level:12,rarity:"Легендарный",desc:"Профессиональный механизм съёмки.",kind:"electronics"},
+ {id:"chess",name:"Шахматный набор",icon:"♟️",cost:495,value:870,level:13,rarity:"Легендарный",desc:"Фигуры и доска требуют реставрации.",kind:"collectible"},
+ {id:"radioDeluxe",name:"Консольный радиоприёмник",icon:"📻",cost:560,value:980,level:14,rarity:"Легендарный",desc:"Редкая мебельная радиосистема.",kind:"electronics"},
+ {id:"musicBox",name:"Музыкальная шкатулка",icon:"🎼",cost:630,value:1100,level:15,rarity:"Легендарный",desc:"Тончайший музыкальный механизм.",kind:"collectible"},
+ {id:"arcade",name:"Аркадный автомат",icon:"🕹️",cost:720,value:1280,level:16,rarity:"Реликт",desc:"Игровая классика с электронным сердцем.",kind:"electronics"},
+ {id:"drone",name:"Экспериментальный дрон",icon:"🛸",cost:820,value:1450,level:17,rarity:"Реликт",desc:"Необычная техника ранней космической эры.",kind:"electronics"},
+ {id:"sculpture",name:"Бронзовая скульптура",icon:"🗿",cost:930,value:1640,level:18,rarity:"Реликт",desc:"Требует деликатной работы с патиной.",kind:"collectible"},
+ {id:"console",name:"Игровая консоль",icon:"🎮",cost:1080,value:1900,level:20,rarity:"Реликт",desc:"Редкая система с непростой электроникой.",kind:"electronics"}
 ];
 
-const defaults={
- coins:35,sales:0,marketItem:null,found:[],collection:[],
- upgrades:{tools:0,bench:0,light:0},
- activeTab:"work",version:5,rep:0,level:1,
- dailyDate:"",contract:null,sound:true
+const DEFAULTS={
+ schema:10,coins:35,sales:0,rep:0,xp:0,level:1,
+ activeTab:"work",marketItem:null,found:[],collection:[],
+ upgrades:{tools:0,bench:0,light:0,polish:0},
+ dailyDate:"",contract:null,completedOrders:0,achievements:[],
+ sound:true,marketRefresh:0,stats:{restored:0,perfect:0,earned:0}
 };
 
 let state=loadState();
-let cleaning=false;
-let lastClean=0;
-let toastTimer=null;
-let audioContext=null;
+let cleaning=false,lastClean=0,toastTimer=null,audioContext=null;
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const isObj=o=>!!o&&typeof o==="object"&&!Array.isArray(o);
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+const money=n=>Math.floor(Number(n)||0).toLocaleString("ru-RU");
+const itemDef=id=>CATALOG.find(x=>x.id===id);
+const todayKey=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
 
-function clone(v){return JSON.parse(JSON.stringify(v))}
-function validObject(v){return v&&typeof v==="object"&&!Array.isArray(v)}
-
-function normalize(raw){
- const s=clone(defaults);
- if(!validObject(raw))return s;
-
- s.coins=Number.isFinite(Number(raw.coins))?Math.max(0,Number(raw.coins)):35;
- s.sales=Math.max(0,Number(raw.sales)||0);
- s.rep=Math.max(0,Number(raw.rep)||s.sales*10);
- s.level=Math.max(1,Number(raw.level)||1);
- s.found=Array.isArray(raw.found)?raw.found:[];
- s.collection=Array.isArray(raw.collection)?raw.collection:[];
- s.upgrades={...s.upgrades,...(validObject(raw.upgrades)?raw.upgrades:{})};
- for(const k of ["tools","bench","light"])s.upgrades[k]=Math.max(0,Math.min(3,Number(s.upgrades[k])||0));
+function safeRead(key){
+ try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):null}catch(e){return null}
+}
+function normalizeItem(old){
+ if(!isObj(old))return null;
+ const def=itemDef(old.id);if(!def)return null;
+ const item={...def,...old};
+ item.cleaned=!!old.cleaned;item.fixed=!!old.fixed;
+ item.polish=clamp(Number(old.polish)||0,0,3);
+ item.cleanProgress=clamp(Number(old.cleanProgress)||0,0,100);
+ item.step=clamp(Number(old.step)||0,0,3);
+ item.repairSequence=Array.isArray(old.repairSequence)&&old.repairSequence.length===3?old.repairSequence.slice():[];
+ item.repairOrder=Array.isArray(old.repairOrder)&&old.repairOrder.length===3?old.repairOrder.slice():[];
+ if(item.repairSequence.length!==3||item.repairOrder.length!==3){item.repairSequence=[];item.repairOrder=[];item.step=0}
+ item.dirt=clamp(Number(old.dirt)||0,0,100);
+ item.damage=clamp(Number(old.damage)||0,0,100);
+ return item;
+}
+function migrate(raw){
+ const s=clone(DEFAULTS);
+ if(!isObj(raw))return s;
+ s.coins=clamp(Number(raw.coins)||0,0,999999999);
+ s.sales=clamp(Number(raw.sales)||0,0,999999);
+ s.rep=clamp(Number(raw.rep)||s.sales*10,0,99999999);
+ s.xp=clamp(Number(raw.xp)||s.sales*35,0,99999999);
+ s.level=clamp(Number(raw.level)||1,1,30);
+ s.found=Array.isArray(raw.found)?[...new Set(raw.found.filter(id=>itemDef(id)))]:[];
+ s.collection=Array.isArray(raw.collection)?raw.collection.filter(x=>isObj(x)&&itemDef(x.id)).map(x=>({
+  id:x.id,name:String(x.name||itemDef(x.id).name),icon:String(x.icon||itemDef(x.id).icon),
+  quality:clamp(Number(x.quality)||75,0,100),price:clamp(Number(x.price)||0,0,999999999),
+  date:typeof x.date==="string"?x.date:""
+ })): [];
+ const up=isObj(raw.upgrades)?raw.upgrades:{};
+ s.upgrades={tools:clamp(Number(up.tools)||0,0,3),bench:clamp(Number(up.bench)||0,0,3),light:clamp(Number(up.light)||0,0,3),polish:clamp(Number(up.polish)||0,0,3)};
  s.activeTab=["work","market","orders","collection"].includes(raw.activeTab)?raw.activeTab:"work";
  s.dailyDate=typeof raw.dailyDate==="string"?raw.dailyDate:"";
+ s.marketItem=normalizeItem(raw.marketItem);
  s.sound=raw.sound!==false;
- s.version=5;
-
- if(validObject(raw.marketItem)){
-  const old=raw.marketItem;
-  const def=CATALOG.find(x=>x.id===old.id);
-  if(def){
-   const item={...def,...old};
-   item.cleaned=!!old.cleaned;
-   item.fixed=!!old.fixed;
-   item.polish=Math.max(0,Math.min(3,Number(old.polish)||0));
-   item.cleanProgress=Math.max(0,Math.min(100,Number(old.cleanProgress)||0));
-   item.step=Math.max(0,Number(old.step)||0);
-   if(Array.isArray(old.repairSequence)&&Array.isArray(old.repairOrder)&&old.repairSequence.length===3&&old.repairOrder.length===3){
-    item.repairSequence=old.repairSequence.slice();
-    item.repairOrder=old.repairOrder.slice();
-   }else{
-    item.repairSequence=[];
-    item.repairOrder=[];
-    item.step=0;
-   }
-   s.marketItem=item;
-  }
- }
- if(validObject(raw.contract)&&typeof raw.contract.id==="string"){
-  s.contract={id:raw.contract.id,bonus:Math.max(0,Number(raw.contract.bonus)||0)};
+ s.completedOrders=clamp(Number(raw.completedOrders)||0,0,999999);
+ s.achievements=Array.isArray(raw.achievements)?[...new Set(raw.achievements.filter(x=>typeof x==="string"))]:[];
+ s.stats={restored:Number(raw.stats?.restored)||s.sales,perfect:Number(raw.stats?.perfect)||0,earned:Number(raw.stats?.earned)||0};
+ if(isObj(raw.contract)&&itemDef(raw.contract.id)){
+  s.contract={id:raw.contract.id,bonus:clamp(Number(raw.contract.bonus)||20,0,999999),type:["standard","premium","speed"].includes(raw.contract.type)?raw.contract.type:"standard"};
  }else s.contract=null;
+ s.schema=10;
+ s.level=Math.max(s.level,Math.min(20,1+Math.floor((s.sales+s.upgrades.bench*2+s.upgrades.tools+s.upgrades.light)/3)));
  return s;
 }
-
-function readStorage(key){
- try{
-  const v=localStorage.getItem(key);
-  return v?JSON.parse(v):null;
- }catch(e){return null}
-}
-
 function loadState(){
- const primary=readStorage(KEY);
- if(validObject(primary))return normalize(primary);
- const backup=readStorage(BACKUP);
- if(validObject(backup))return normalize(backup);
- return clone(defaults);
+ const current=safeRead(SAVE_KEY);
+ if(isObj(current))return migrate(current);
+ const backup=safeRead(BACKUP_KEY);
+ if(isObj(backup))return migrate(backup);
+ for(const key of LEGACY_KEYS){
+  const legacy=safeRead(key);
+  if(isObj(legacy))return migrate(legacy);
+ }
+ return clone(DEFAULTS);
 }
-
 function save(){
  try{
-  state.version=5;
+  state.schema=10;
   const data=JSON.stringify(state);
-  localStorage.setItem(KEY,data);
-  localStorage.setItem(BACKUP,data);
- }catch(e){showToast("Не удалось сохранить данные. Сделай экспорт!");}
-}
-
-function money(n){return Math.floor(n).toLocaleString("ru-RU")}
-function itemDef(id){return CATALOG.find(x=>x.id===id)}
-function getLevel(){
- const score=state.sales+state.upgrades.bench*2+state.upgrades.tools+state.upgrades.light;
- return Math.min(8,1+Math.floor(score/3));
-}
-function updateLevel(){
- state.level=getLevel();
+  const previous=safeRead(SAVE_KEY);
+  if(isObj(previous))localStorage.setItem(BACKUP_KEY,JSON.stringify(previous));
+  localStorage.setItem(SAVE_KEY,data);
+ }catch(e){toast("Не удалось сохранить. Сразу экспортируй JSON.");}
 }
 function toast(msg){
- const el=document.getElementById("toast");
- el.textContent=msg;el.classList.add("show");
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>el.classList.remove("show"),2200);
+ const el=$("toast");el.textContent=msg;el.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2300);
 }
 function beep(freq=440,duration=.07){
  if(!state.sound)return;
  try{
   audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
-  const osc=audioContext.createOscillator(),gain=audioContext.createGain();
-  osc.frequency.value=freq;osc.type="sine";
-  gain.gain.setValueAtTime(.055,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
-  osc.connect(gain);gain.connect(audioContext.destination);
-  osc.start();osc.stop(audioContext.currentTime+duration);
+  const o=audioContext.createOscillator(),g=audioContext.createGain();
+  o.frequency.value=freq;o.type="sine";g.gain.setValueAtTime(.045,audioContext.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+  o.connect(g);g.connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+duration);
  }catch(e){}
 }
-function header(){
- updateLevel();
- document.getElementById("coins").textContent=money(state.coins)+" ◈";
- document.getElementById("sales").textContent=state.sales;
- document.getElementById("rep").textContent=state.rep;
- document.getElementById("levelText").textContent="МАСТЕРСКАЯ · УРОВЕНЬ "+state.level;
- const score=state.sales+state.upgrades.bench*2+state.upgrades.tools+state.upgrades.light;
- const progress=score%3;
- document.getElementById("levelProgress").textContent=progress+" / 3";
- document.getElementById("levelBar").style.width=(progress/3*100)+"%";
- document.getElementById("soundBtn").textContent=state.sound?"🔊 Звук: ВКЛ":"🔇 Звук: ВЫКЛ";
+function xpForLevel(level){return 100+(level-1)*65}
+function totalXpForLevel(level){let n=0;for(let i=1;i<level;i++)n+=xpForLevel(i);return n}
+function currentLevel(){
+ let lvl=1,remaining=state.xp;
+ while(lvl<30&&remaining>=xpForLevel(lvl)){remaining-=xpForLevel(lvl);lvl++}
+ return {level:lvl,progress:remaining,need:xpForLevel(lvl)};
+}
+function updateHeader(){
+ const lv=currentLevel();state.level=Math.max(state.level,lv.level);
+ $("coins").textContent=money(state.coins)+" ◈";$("sales").textContent=state.sales;$("rep").textContent=money(state.rep);
+ $("levelText").textContent="МАСТЕРСКАЯ · УРОВЕНЬ "+state.level;
+ $("levelProgress").textContent=money(lv.progress)+" / "+money(lv.need)+" XP";
+ $("levelBar").style.width=(lv.progress/lv.need*100)+"%";
+ $("soundBtn").textContent=state.sound?"🔊 Звук: ВКЛ":"🔇 Звук: ВЫКЛ";
  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.activeTab));
 }
-
-function newRepair(item){
- const sequence=[0,1,2];
- for(let i=sequence.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [sequence[i],sequence[j]]=[sequence[j],sequence[i]];
- }
- const order=[0,1,2];
- for(let i=order.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [order[i],order[j]]=[order[j],order[i]];
- }
- item.repairSequence=sequence;
- item.repairOrder=order;
- item.step=0;
+function makeSequence(){
+ const a=[0,1,2,3];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;
 }
-
-function createItem(id){
- const def=itemDef(id);
- if(!def)return null;
- const item={...def,cleaned:false,fixed:false,polish:0,cleanProgress:0,step:0,repairSequence:[],repairOrder:[]};
- newRepair(item);
- return item;
+function makeItem(id){
+ const d=itemDef(id);if(!d)return null;
+ return {...d,cleaned:false,fixed:false,polish:0,cleanProgress:0,step:0,repairSequence:makeSequence().slice(0,3),repairOrder:[0,1,2],dirt:100,damage:100};
 }
-
 function ensureContract(){
  if(state.contract&&itemDef(state.contract.id))return;
- const eligible=CATALOG.filter(x=>x.level<=state.level&&x.id!=="radio");
- const target=eligible.length?eligible[Math.floor(Math.random()*eligible.length)]:CATALOG[0];
- state.contract={id:target.id,bonus:Math.round(target.value*.28+12)};
+ const eligible=CATALOG.filter(x=>x.level<=Math.max(1,state.level)&&x.id!=="radio");
+ const target=eligible[Math.floor(Math.random()*eligible.length)]||CATALOG[0];
+ const type=["standard","premium","speed"][Math.floor(Math.random()*3)];
+ const multiplier=type==="premium"?.48:type==="speed"?.34:.27;
+ state.contract={id:target.id,bonus:Math.round(target.value*multiplier+15),type};
  save();
 }
-
-function setTab(tab){
- state.activeTab=tab;save();render();
-}
+function setTab(tab){state.activeTab=tab;save();render()}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
 
 function render(){
- header();
- ensureContract();
- const root=document.getElementById("content");
- if(state.activeTab==="work")root.innerHTML=workHTML();
- if(state.activeTab==="market")root.innerHTML=marketHTML();
- if(state.activeTab==="orders")root.innerHTML=ordersHTML();
- if(state.activeTab==="collection")root.innerHTML=collectionHTML();
+ updateHeader();ensureContract();
+ const root=$("content");
+ root.innerHTML=state.activeTab==="work"?workHTML():state.activeTab==="market"?marketHTML():state.activeTab==="orders"?ordersHTML():collectionHTML();
  bindDynamic();
 }
-
 function workHTML(){
  const i=state.marketItem;
- if(!i)return `
- <section class="panel">
-  <div class="section-title"><h2>Мастерская</h2><span class="kicker">NO OBJECT</span></div>
-  <div class="empty"><div style="font-size:48px">🛠️</div><h3>Верстак свободен</h3>Найди старую вещь на барахолке и принеси её сюда.<button class="btn primary full" data-go="market">Перейти на барахолку</button></div>
+ if(!i)return `<section class="panel"><div class="section"><h2>Мастерская</h2><span class="kicker">READY FOR WORK</span></div>
+ <div class="empty"><div class="big">🛠️</div><strong>Верстак свободен</strong><br>Выбери находку на рынке и начни возвращать ей ценность.
+ <button class="btn primary full" data-go="market">Открыть рынок находок</button></div></section>
+ <section class="panel"><div class="section"><h2>Модернизация</h2><span class="kicker">UPGRADES</span></div>${upgradeHTML()}</section>
+ ${achievementPanel()}`;
+ const done=i.cleaned&&i.fixed&&i.polish>=3;
+ const phase=!i.cleaned?"01 · ОЧИСТКА":!i.fixed?"02 · РЕМОНТ":i.polish<3?"03 · ПОЛИРОВКА":"ГОТОВО К ПРОДАЖЕ";
+ const quality=qualityValue(i);
+ return `<section class="panel">
+ <div class="section"><h2>Рабочая зона</h2><span class="kicker">RESTORATION UNIT</span></div>
+ <div class="scene" id="scene">
+  <div class="scene-top"><span>FIX & FLIP LAB</span><span>${phase}</span></div>
+  <div class="object"><div class="object-icon" id="objectIcon">${i.icon}</div></div>
+  <div class="object-name">${i.name}</div>
+  <div class="object-desc">${i.desc}</div>
+  <div class="scene-bottom"><span>ITEM ID · ${i.id.toUpperCase()}</span><span>${i.rarity.toUpperCase()}</span></div>
+ </div>
+ ${!i.cleaned?`
+ <div class="meta"><span>Загрязнение</span><strong id="cleanLabel">${Math.round(i.cleanProgress)}%</strong></div>
+ <div class="meter"><span id="cleanBar" style="width:${i.cleanProgress}%"></span></div>
+ <p class="hint">Проводи пальцем по рабочей зоне или нажимай кнопку. Инструменты ускоряют очистку. Для завершения требуется 100%.</p>
+ <button class="btn primary full" id="cleanBtn">🧽 Очистить поверхность</button>
+ `:!i.fixed?`
+ <p class="hint">Восстанови три узла механизма в правильной последовательности. Ошибка сбрасывает текущую серию.</p>
+ <div class="repair-grid" id="repairGrid">${[0,1,2,3].map(n=>`<div class="repair-cell"><button data-repair="${n}">${["⚙️","🔩","🔧","🪛"][n]}</button><small>УЗЕЛ ${n+1}</small></div>`).join("")}</div>
+ <div class="hint" id="repairHint">Совпадений: ${i.step} / 3</div>
+ `:`
+ <div class="meta"><span>Качество обработки</span><strong class="quality">${quality}%</strong></div>
+ <div class="meta"><span>Полировка</span><strong>${i.polish} / 3</strong></div>
+ <button class="btn teal full" id="polishBtn" ${i.polish>=3?"disabled":""}>✨ Выполнить полировку</button>
+ `}
+ ${done?`<div class="notice">Предмет полностью восстановлен. Ориентировочная цена продажи: <b>${money(saleValue(i))} ◈</b>.</div><button class="btn primary full" id="sellBtn">Продать предмет · ${money(saleValue(i))} ◈</button>`:""}
+ <button class="btn ghost full" id="abandonBtn">Отказаться от предмета</button>
  </section>
- <div class="panel"><div class="section-title"><h2>Оборудование</h2><span class="kicker">UPGRADES</span></div>${upgradeHTML()}</div>`;
- const complete=i.cleaned&&i.fixed&&i.polish>=3;
- const status=!i.cleaned?"ЭТАП 01 · ОЧИСТКА":!i.fixed?"ЭТАП 02 · РЕМОНТ":i.polish<3?"ЭТАП 03 · ПОЛИРОВКА":"ГОТОВО К ПРОДАЖЕ";
- return `
- <section class="panel">
-  <div class="section-title"><h2>Рабочая зона</h2><span class="kicker">ANALOG LAB</span></div>
-  <div class="workshop" id="workshop">
-   <div class="worktop"><span>RESTORATION UNIT</span><span>${status}</span></div>
-   <div class="object-area"><div class="art" id="objectArt">${i.icon}</div></div>
-   <div class="object-name">${i.name}</div>
-   <div class="object-desc">${i.desc}</div>
-  </div>
-  <div class="work-meta"><span>Состояние поверхности</span><strong id="cleanLabel">${Math.round(i.cleanProgress)}%</strong></div>
-  <div class="grimebar"><span id="cleanBar" style="width:${i.cleanProgress}%"></span></div>
-  ${!i.cleaned?`
-   <p class="hint">Проводи пальцем по предмету в рабочей зоне или нажимай кнопку очистки. Улучшенные инструменты ускоряют процесс.</p>
-   <button class="btn primary full" id="cleanBtn">🧽 Очистить предмет</button>
-  `:!i.fixed?`
-   <p class="hint">Нажимай символы в правильной последовательности. Порядок сохраняется, пока ты не завершишь ремонт.</p>
-   <div class="mini-grid" id="repairGrid">
-    ${i.repairOrder.map((n)=>`<div class="mini"><button data-repair="${n}">${["⚙️","🔩","🔧"][n]}</button><small>УЗЕЛ ${n+1}</small></div>`).join("")}
-   </div>
-   <div class="hint" id="repairHint">Совпадений: ${i.step} / 3</div>
-  `:`
-   <p class="hint">Поверхность очищена, механизм работает. Сделай три прохода полировки, чтобы поднять качество.</p>
-   <div class="work-meta"><span>Полировка</span><strong>${i.polish} / 3</strong></div>
-   <button class="btn teal full" id="polishBtn" ${i.polish>=3?"disabled":""}>✨ Полировать предмет</button>
-  `}
-  ${complete?`<button class="btn primary full" id="sellBtn">Продать за ${money(saleValue(i))} ◈</button>`:""}
- </section>
- <div class="panel"><div class="section-title"><h2>Оборудование</h2><span class="kicker">UPGRADES</span></div>${upgradeHTML()}</div>`;
+ <section class="panel"><div class="section"><h2>Модернизация</h2><span class="kicker">UPGRADES</span></div>${upgradeHTML()}</section>
+ ${achievementPanel()}`;
 }
-
 function upgradeHTML(){
  const list=[
-  {id:"tools",name:"Инструменты",icon:"🧰",desc:"Очистка проходит быстрее.",cost:[45,85,140]},
-  {id:"bench",name:"Верстак",icon:"🪑",desc:"Повышает уровень мастерской.",cost:[65,120,190]},
-  {id:"light",name:"Освещение",icon:"💡",desc:"Дополнительный контроль качества.",cost:[55,100,160]}
+  {id:"tools",name:"Инструменты",icon:"🧰",desc:"Каждое улучшение ускоряет очистку.",cost:[45,85,140]},
+  {id:"bench",name:"Верстак",icon:"🪚",desc:"Увеличивает эффективность мастерской и опыт.",cost:[65,120,190]},
+  {id:"light",name:"Освещение",icon:"💡",desc:"Повышает итоговую оценку качества.",cost:[55,100,160]},
+  {id:"polish",name:"Полировальная станция",icon:"✨",desc:"Увеличивает стоимость обработанных вещей.",cost:[75,135,210]}
  ];
- return `<div class="item-grid">${list.map(u=>{
+ return `<div class="grid">${list.map(u=>{
   const lvl=state.upgrades[u.id],cost=u.cost[lvl];
-  return `<div class="item-card"><div class="item-icon">${u.icon}</div><h3>${u.name} · ${lvl}/3</h3><p>${u.desc}</p><div class="price">${cost?money(cost)+" ◈":"МАКСИМУМ"}</div><button class="btn" data-upgrade="${u.id}" ${!cost||state.coins<cost?"disabled":""}>${cost?"Улучшить":"Максимум"}</button></div>`;
+  return `<div class="card"><div class="card-icon">${u.icon}</div><h3>${u.name} · ${lvl}/3</h3><p>${u.desc}</p><div class="price">${cost?money(cost)+" ◈":"МАКСИМУМ"}</div><button class="btn" data-upgrade="${u.id}" ${!cost||state.coins<cost?"disabled":""}>${cost?"Улучшить":"Максимум"}</button></div>`;
  }).join("")}</div>`;
 }
-
 function marketHTML(){
- return `
- <section class="panel">
-  <div class="section-title"><h2>Барахолка</h2><span class="kicker">SALVAGE MARKET</span></div>
-  <p class="hint">Покупай предметы, восстанавливай их и продавай с прибылью. Новые категории открываются с ростом мастерской.</p>
-  <div class="item-grid">
-   ${CATALOG.map(x=>{
-    const unlocked=x.level<=state.level;
-    const active=state.marketItem&&state.marketItem.id===x.id;
-    const free=x.price===0&&!state.found.includes(x.id)&&!active;
-    const bought=state.found.includes(x.id);
-    return `<div class="item-card ${unlocked?"":"locked"}">
-     <div class="item-icon">${x.icon}</div>
-     <h3>${x.name}</h3>
-     <p>${x.desc}</p>
-     <div class="price">${x.price===0?"Первый предмет бесплатно":money(x.price)+" ◈"} · ${x.rarity}</div>
-     ${!unlocked?`<button class="btn" disabled>Уровень ${x.level}</button>`:
-      active?`<button class="btn teal" disabled>На верстаке</button>`:
-      `<button class="btn" data-buy="${x.id}" ${state.marketItem||state.coins<x.price?"disabled":""}>${free?"Взять бесплатно":"Купить"}</button>`}
-    </div>`;
-   }).join("")}
-  </div>
- </section>`;
+ return `<section class="panel"><div class="section"><h2>Рынок находок</h2><span class="kicker">SALVAGE MARKET</span></div>
+ <p class="hint">Покупай предметы по стартовой цене, восстанавливай и продавай дороже. Новые лоты открываются с уровнем мастерской. Одновременно на верстаке может быть один предмет.</p>
+ <div class="grid">${CATALOG.map(x=>{
+  const unlocked=x.level<=state.level,active=state.marketItem?.id===x.id,free=x.cost===0&&!state.found.includes(x.id);
+  return `<div class="card ${unlocked?"":"locked"}"><div class="card-icon">${x.icon}</div><h3>${x.name}</h3><p>${x.desc}</p><span class="pill ${x.rarity==="Редкий"?"rare":x.rarity==="Элитный"||x.rarity==="Ценный"?"epic":x.rarity==="Легендарный"||x.rarity==="Реликт"?"legend":""}">${x.rarity}</span>
+  <div class="price">${x.cost===0?"Первый лот бесплатно":money(x.cost)+" ◈"} · ур. ${x.level}</div>
+  ${!unlocked?`<button class="btn" disabled>Открывается на ур. ${x.level}</button>`:active?`<button class="btn teal" disabled>На верстаке</button>`:`<button class="btn" data-buy="${x.id}" ${state.marketItem||state.coins<x.cost?"disabled":""}>${free?"Забрать бесплатно":"Купить находку"}</button>`}</div>`;
+ }).join("")}</div></section>`;
 }
-
+function contractTypeLabel(t){return t==="premium"?"ПРЕМИАЛЬНЫЙ":t==="speed"?"СРОЧНЫЙ":"СТАНДАРТНЫЙ"}
 function ordersHTML(){
- const c=state.contract;
- const item=itemDef(c.id);
- return `
- <section class="panel">
-  <div class="section-title"><h2>Специальный заказ</h2><span class="kicker">CONTRACT</span></div>
-  <div class="contract">
-   <div class="contract-label">ЗАКАЗ № SL-${String(state.sales+1).padStart(3,"0")}</div>
-   <h3>${item.icon} ${item.name}</h3>
-   <p>Найди этот предмет, полностью восстанови его и продай. Заказчик готов доплатить за качественную работу.</p>
-   <div class="reward">Бонус к продаже: +${money(c.bonus)} ◈</div>
-  </div>
-  <p class="hint">Заказ засчитывается только при продаже полностью восстановленного предмета. После выполнения появится новый контракт.</p>
-  <button class="btn full" data-go="market">Найти предмет на барахолке</button>
- </section>
- <section class="panel">
-  <div class="section-title"><h2>Ежедневная награда</h2><span class="kicker">DAILY DROP</span></div>
-  <p class="hint">Раз в календарный день можно получить небольшой бонус для развития мастерской.</p>
-  <button class="btn primary full" id="dailyInline">Получить ежедневный бонус</button>
- </section>`;
+ const c=state.contract,d=itemDef(c.id);
+ const completed=state.completedOrders;
+ return `<section class="panel"><div class="section"><h2>Заказ клиента</h2><span class="kicker">CONTRACT #${String(completed+1).padStart(3,"0")}</span></div>
+ <div class="notice">${contractTypeLabel(c.type)} КОНТРАКТ · Заказчик доплатит за восстановление конкретной вещи.</div>
+ <div class="task"><div class="emoji">${d.icon}</div><div class="body"><strong>${d.name}</strong><small>Найди предмет, очисти, почини и отполируй до конца.</small></div><div class="reward">+${money(c.bonus)} ◈</div></div>
+ <p class="hint">Бонус добавляется автоматически, если продать предмет, совпадающий с заказом. Заказ обновится после выполнения.</p>
+ <button class="btn primary full" data-go="market">Найти предмет на рынке</button></section>
+ <section class="panel"><div class="section"><h2>Ежедневный бонус</h2><span class="kicker">DAILY DROP</span></div>
+ <div class="task"><div class="emoji">🎁</div><div class="body"><strong>Награда дня</strong><small>Бонус растёт вместе с уровнем мастерской.</small></div><div class="reward">+${15+state.level*4} ◈</div></div>
+ <button class="btn teal full" id="dailyInline" ${state.dailyDate===todayKey()?"disabled":""}>${state.dailyDate===todayKey()?"Уже получено сегодня":"Получить бонус"}</button></section>
+ <section class="panel"><div class="section"><h2>Статистика</h2><span class="kicker">BUSINESS REPORT</span></div>
+ <div class="task-list">
+ <div class="task"><div class="emoji">📦</div><div class="body"><strong>Восстановлено предметов</strong><small>Всего завершённых продаж</small></div><div class="reward">${state.stats.restored}</div></div>
+ <div class="task"><div class="emoji">💎</div><div class="body"><strong>Идеальные сделки</strong><small>Качество 95% и выше</small></div><div class="reward">${state.stats.perfect}</div></div>
+ <div class="task"><div class="emoji">💰</div><div class="body"><strong>Общий доход</strong><small>Заработано на продажах</small></div><div class="reward">${money(state.stats.earned)} ◈</div></div>
+ </div></section>`;
 }
-
 function collectionHTML(){
- if(!state.collection.length)return `<section class="panel"><div class="section-title"><h2>Коллекция</h2><span class="kicker">ARCHIVE</span></div><div class="empty"><div style="font-size:48px">🏛️</div>Здесь будут храниться записи о восстановленных предметах.<br>Первый предмет появится после продажи.</div></section>`;
- return `<section class="panel"><div class="section-title"><h2>Архив мастерской</h2><span class="kicker">${state.collection.length} ITEMS</span></div>
- ${state.collection.slice().reverse().map(x=>`<div class="collection-row"><div class="emoji">${x.icon||"📦"}</div><div class="details"><strong>${x.name}</strong><small>Качество: ${x.quality}% · Продано за ${money(x.price)} ◈</small></div></div>`).join("")}
- </section>`;
+ const rows=state.collection.slice().reverse();
+ const unique=new Set(state.collection.map(x=>x.id)).size;
+ return `<section class="panel"><div class="section"><h2>Архив мастерской</h2><span class="kicker">${rows.length} SALES</span></div>
+ <div class="task"><div class="emoji">🏛️</div><div class="body"><strong>Коллекция FIX & FLIP</strong><small>Уникальных типов предметов: ${unique} из ${CATALOG.length}</small></div><div class="reward">${Math.round(unique/CATALOG.length*100)}%</div></div>
+ ${rows.length?rows.map(x=>`<div class="row"><div class="emoji">${x.icon}</div><div class="details"><strong>${x.name}</strong><small>Качество: <span class="quality">${x.quality}%</span> · Продано за ${money(x.price)} ◈</small></div><span class="pill">${x.quality>=95?"ПРЕМИУМ":"ВОССТАНОВЛЕН"}</span></div>`).join(""):`<div class="empty"><div class="big">🗃️</div>Архив пока пуст. Первая запись появится после продажи восстановленного предмета.</div>`}
+ </section>${achievementPanel()}`;
 }
-
+const ACHIEVEMENTS=[
+ {id:"first",name:"Первая сделка",desc:"Продай первый восстановленный предмет.",icon:"🤝",check:()=>state.sales>=1,reward:20},
+ {id:"five",name:"Постоянный мастер",desc:"Заверши пять продаж.",icon:"🧰",check:()=>state.sales>=5,reward:60},
+ {id:"collector",name:"Коллекционер",desc:"Собери пять разных типов предметов.",icon:"🏛️",check:()=>new Set(state.collection.map(x=>x.id)).size>=5,reward:90},
+ {id:"rep",name:"Доброе имя",desc:"Набери 100 репутации.",icon:"⭐",check:()=>state.rep>=100,reward:80},
+ {id:"perfect",name:"Ювелирная работа",desc:"Продай предмет с качеством 95% или выше.",icon:"💎",check:()=>state.stats.perfect>=1,reward:100},
+ {id:"ten",name:"Малый бизнес",desc:"Заверши десять продаж.",icon:"🏆",check:()=>state.sales>=10,reward:150}
+];
+function achievementPanel(){
+ return `<section class="panel"><div class="section"><h2>Достижения</h2><span class="kicker">${state.achievements.length}/${ACHIEVEMENTS.length}</span></div>
+ <div class="task-list">${ACHIEVEMENTS.map(a=>{const got=state.achievements.includes(a.id);return `<div class="task"><div class="emoji">${got?"🏅":a.icon}</div><div class="body"><strong>${a.name}</strong><small>${a.desc}</small></div><div class="reward">${got?"ГОТОВО":"+"+a.reward+" ◈"}</div></div>`}).join("")}</div></section>`;
+}
+function qualityValue(i){
+ return clamp(Math.round(72+i.polish*5+state.upgrades.light*3+state.upgrades.polish*2+state.upgrades.tools*1.5),0,100);
+}
 function saleValue(i){
- const quality=Math.min(100,Math.round(75+i.polish*5+state.upgrades.light*2));
- return Math.max(1,Math.round(i.value*(.72+quality/350)));
+ const q=qualityValue(i);
+ const factor=.78+q/260+state.upgrades.polish*.035;
+ return Math.max(1,Math.round(i.value*factor));
 }
-
 function bindDynamic(){
  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>setTab(b.dataset.go));
  document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buyItem(b.dataset.buy));
  document.querySelectorAll("[data-upgrade]").forEach(b=>b.onclick=()=>upgrade(b.dataset.upgrade));
  document.querySelectorAll("[data-repair]").forEach(b=>b.onclick=()=>repair(Number(b.dataset.repair),b));
- const cleanBtn=document.getElementById("cleanBtn");
- if(cleanBtn)cleanBtn.onclick=()=>cleanTick(7);
- const polishBtn=document.getElementById("polishBtn");
- if(polishBtn)polishBtn.onclick=polish;
- const sellBtn=document.getElementById("sellBtn");
- if(sellBtn)sellBtn.onclick=sellItem;
- const grid=document.getElementById("workshop");
- if(grid){
-  grid.onpointerdown=e=>{
-   if(!state.marketItem||state.marketItem.cleaned)return;
-   cleaning=true;lastClean=0;
-   try{grid.setPointerCapture(e.pointerId)}catch(err){}
-   cleanTick(2);
-  };
-  grid.onpointermove=e=>{
-   if(!cleaning)return;
-   cleanTick(1);
-  };
-  grid.onpointerup=()=>cleaning=false;
-  grid.onpointercancel=()=>cleaning=false;
-  grid.onlostpointercapture=()=>cleaning=false;
+ const clean=$("cleanBtn");if(clean)clean.onclick=()=>cleanTick(7);
+ const polish=$("polishBtn");if(polish)polish.onclick=doPolish;
+ const sell=$("sellBtn");if(sell)sell.onclick=sellItem;
+ const abandon=$("abandonBtn");if(abandon)abandon.onclick=abandonItem;
+ const scene=$("scene");
+ if(scene){
+  scene.onpointerdown=e=>{if(!state.marketItem||state.marketItem.cleaned)return;cleaning=true;lastClean=0;try{scene.setPointerCapture(e.pointerId)}catch(err){}cleanTick(2)};
+  scene.onpointermove=()=>{if(cleaning)cleanTick(1)};
+  scene.onpointerup=()=>cleaning=false;scene.onpointercancel=()=>cleaning=false;scene.onlostpointercapture=()=>cleaning=false;
  }
- const dailyInline=document.getElementById("dailyInline");
- if(dailyInline)dailyInline.onclick=dailyBonus;
+ const daily=$("dailyInline");if(daily)daily.onclick=dailyBonus;
 }
-
 function cleanTick(amount){
- const i=state.marketItem;
- if(!i||i.cleaned)return;
- const now=Date.now();
- if(now-lastClean<45)return;
- lastClean=now;
- const boost=1+state.upgrades.tools*.35;
- i.cleanProgress=Math.min(100,i.cleanProgress+amount*boost);
- const bar=document.getElementById("cleanBar");
- const label=document.getElementById("cleanLabel");
- if(bar)bar.style.width=i.cleanProgress+"%";
- if(label)label.textContent=Math.round(i.cleanProgress)+"%";
- const art=document.getElementById("objectArt");
- if(art)art.classList.add("cleaning");
- if(Math.random()<.14)spawnSpark();
+ const i=state.marketItem;if(!i||i.cleaned)return;
+ const now=Date.now();if(now-lastClean<42)return;lastClean=now;
+ i.cleanProgress=clamp(i.cleanProgress+amount*(1+state.upgrades.tools*.32),0,100);
+ const bar=$("cleanBar"),label=$("cleanLabel"),art=$("objectIcon");
+ if(bar)bar.style.width=i.cleanProgress+"%";if(label)label.textContent=Math.round(i.cleanProgress)+"%";
+ if(art)art.classList.add("working");
+ if(Math.random()<.13)spawnSpark();
  if(i.cleanProgress>=100){
-  i.cleaned=true;cleaning=false;
-  save();beep(680,.13);toast("Очистка завершена! Переходим к ремонту.");
-  render();
- }else if(Math.random()<.08)beep(260,.025);
+  i.cleaned=true;cleaning=false;i.dirt=0;save();beep(680,.14);toast("Очистка завершена. Переходим к ремонту.");render();
+ }else if(Math.random()<.07)beep(260,.025);
 }
-
 function spawnSpark(){
- const area=document.getElementById("workshop");
- if(!area)return;
- const s=document.createElement("span");
- s.className="spark";s.textContent="✦";
- s.style.left=(20+Math.random()*60)+"%";
- s.style.top=(35+Math.random()*35)+"%";
+ const area=$("scene");if(!area)return;
+ const s=document.createElement("span");s.className="spark";s.textContent="✦";
+ s.style.left=(20+Math.random()*60)+"%";s.style.top=(35+Math.random()*35)+"%";
  area.appendChild(s);setTimeout(()=>s.remove(),750);
 }
-
 function repair(n,button){
- const i=state.marketItem;
- if(!i||!i.cleaned||i.fixed)return;
- if(!Array.isArray(i.repairSequence)||i.repairSequence.length!==3)newRepair(i);
- const expected=i.repairSequence[i.step];
- if(n===expected){
-  i.step++;
-  button.parentElement.classList.add("correct");
-  beep(500+i.step*100,.08);
-  const hint=document.getElementById("repairHint");
-  if(hint)hint.textContent="Совпадений: "+i.step+" / 3";
-  if(i.step>=3){
-   i.fixed=true;save();beep(850,.15);toast("Механизм восстановлен!");
-   render();
-  }else save();
+ const i=state.marketItem;if(!i||!i.cleaned||i.fixed)return;
+ if(!Array.isArray(i.repairSequence)||i.repairSequence.length!==3)i.repairSequence=makeSequence().slice(0,3);
+ if(n===i.repairSequence[i.step]){
+  i.step++;button.parentElement.classList.add("done");beep(480+i.step*110,.08);
+  const hint=$("repairHint");if(hint)hint.textContent="Совпадений: "+i.step+" / 3";
+  if(i.step>=3){i.fixed=true;i.damage=0;save();beep(850,.15);toast("Механизм восстановлен!");render()}else save();
  }else{
-  i.step=0;
-  document.querySelectorAll("#repairGrid .mini").forEach(x=>x.classList.remove("correct","wrong"));
-  button.parentElement.classList.add("wrong");
-  const hint=document.getElementById("repairHint");
-  if(hint)hint.textContent="Ошибка! Начни последовательность заново: 0 / 3";
-  beep(150,.16);save();
-  setTimeout(()=>button.parentElement.classList.remove("wrong"),350);
+  i.step=0;document.querySelectorAll("#repairGrid .repair-cell").forEach(x=>x.classList.remove("done","bad"));
+  button.parentElement.classList.add("bad");const hint=$("repairHint");if(hint)hint.textContent="Ошибка! Последовательность сброшена: 0 / 3";
+  beep(150,.15);save();setTimeout(()=>button.parentElement.classList.remove("bad"),350);
  }
 }
-
-function polish(){
- const i=state.marketItem;
- if(!i||!i.fixed||i.polish>=3)return;
- i.polish++;
- const art=document.getElementById("objectArt");
- if(art){art.classList.remove("polish-flash");void art.offsetWidth;art.classList.add("polish-flash")}
- beep(650+i.polish*100,.12);
- save();render();
- toast("Полировка: "+i.polish+" / 3");
+function doPolish(){
+ const i=state.marketItem;if(!i||!i.fixed||i.polish>=3)return;
+ i.polish++;const art=$("objectIcon");if(art){art.classList.remove("shine");void art.offsetWidth;art.classList.add("shine")}
+ beep(630+i.polish*100,.12);save();render();toast("Полировка: "+i.polish+" / 3");
 }
-
 function buyItem(id){
  if(state.marketItem){toast("Сначала освободи верстак.");return}
- const def=itemDef(id);
- if(!def||def.level>state.level)return;
- const free=def.price===0&&!state.found.includes(id);
- if(!free&&state.coins<def.price){toast("Недостаточно монет.");return}
- if(!free)state.coins-=def.price;
- state.marketItem=createItem(id);
- if(!state.found.includes(id))state.found.push(id);
- state.activeTab="work";
- save();beep(520,.1);render();toast("Предмет доставлен в мастерскую.");
+ const d=itemDef(id);if(!d||d.level>state.level)return;
+ const free=d.cost===0&&!state.found.includes(id);
+ if(!free&&state.coins<d.cost){toast("Недостаточно монет.");return}
+ if(!free)state.coins-=d.cost;
+ state.marketItem=makeItem(id);if(!state.found.includes(id))state.found.push(id);
+ state.activeTab="work";save();beep(520,.1);render();toast("Находка доставлена в мастерскую.");
 }
-
 function upgrade(id){
- const costs={tools:[45,85,140],bench:[65,120,190],light:[55,100,160]};
- const lvl=state.upgrades[id];
- const cost=costs[id]?.[lvl];
+ const costs={tools:[45,85,140],bench:[65,120,190],light:[55,100,160],polish:[75,135,210]};
+ const lvl=state.upgrades[id],cost=costs[id]?.[lvl];
  if(cost===undefined||state.coins<cost)return;
- state.coins-=cost;state.upgrades[id]++;
- updateLevel();save();beep(700,.1);render();toast("Оборудование улучшено!");
+ state.coins-=cost;state.upgrades[id]++;state.xp+=12;save();beep(700,.1);render();toast("Оборудование улучшено!");
 }
-
+function abandonItem(){
+ if(!state.marketItem)return;
+ if(!confirm("Отказаться от предмета? Потраченные монеты не вернутся."))return;
+ state.marketItem=null;cleaning=false;save();render();toast("Верстак освобождён.");
+}
+function checkAchievements(){
+ let gained=0;
+ ACHIEVEMENTS.forEach(a=>{if(!state.achievements.includes(a.id)&&a.check()){state.achievements.push(a.id);state.coins+=a.reward;gained+=a.reward}});
+ if(gained)toast("Новое достижение! Бонус: +"+gained+" ◈");
+}
 function sellItem(){
- const i=state.marketItem;
- if(!i||!i.cleaned||!i.fixed||i.polish<3)return;
- const base=saleValue(i);
- const contractMatch=state.contract&&state.contract.id===i.id;
- const bonus=contractMatch?state.contract.bonus:0;
- const total=base+bonus;
- const quality=Math.min(100,Math.round(75+i.polish*5+state.upgrades.light*2));
- state.coins+=total;state.sales++;state.rep+=10+Math.round(quality/10);
- state.collection.push({id:i.id,name:i.name,icon:i.icon,quality,price:total,date:new Date().toISOString()});
- state.marketItem=null;
- if(contractMatch)state.contract=null;
- updateLevel();ensureContract();save();beep(900,.2);render();
- toast("Продано за "+money(total)+" монет"+(bonus?" · заказ выполнен!":""));
+ const i=state.marketItem;if(!i||!i.cleaned||!i.fixed||i.polish<3)return;
+ const base=saleValue(i),match=state.contract&&state.contract.id===i.id,bonus=match?state.contract.bonus:0,total=base+bonus,q=qualityValue(i);
+ state.coins+=total;state.sales++;state.rep+=10+Math.round(q/8);state.xp+=35+Math.round(q/2);
+ state.stats.restored++;state.stats.earned+=total;if(q>=95)state.stats.perfect++;
+ state.collection.push({id:i.id,name:i.name,icon:i.icon,quality:q,price:total,date:new Date().toISOString()});
+ state.marketItem=null;cleaning=false;
+ if(match){state.contract=null;state.completedOrders++}
+ const before=state.level;const lv=currentLevel();state.level=Math.max(state.level,lv.level);
+ ensureContract();checkAchievements();save();beep(900,.2);render();
+ toast("Продано за "+money(total)+" ◈"+(bonus?" · заказ выполнен!":"")+(state.level>before?" · новый уровень!":""));
 }
-
 function dailyBonus(){
- const today=new Date().toLocaleDateString("en-CA");
- if(state.dailyDate===today){toast("Сегодня бонус уже получен.");return}
- const reward=15+state.level*3;
- state.coins+=reward;state.dailyDate=today;
+ const today=todayKey();if(state.dailyDate===today){toast("Сегодня бонус уже получен.");return}
+ const reward=15+state.level*4;state.coins+=reward;state.dailyDate=today;
  save();beep(740,.12);render();toast("Ежедневный бонус: +"+reward+" ◈");
 }
-
-document.getElementById("dailyBtn").onclick=dailyBonus;
-document.getElementById("soundBtn").onclick=()=>{
- state.sound=!state.sound;save();header();
- if(state.sound)beep(600,.08);
-};
-
-document.getElementById("exportBtn").onclick=()=>{
+$("dailyBtn").onclick=dailyBonus;
+$("soundBtn").onclick=()=>{state.sound=!state.sound;save();updateHeader();if(state.sound)beep(600,.08)};
+$("exportBtn").onclick=()=>{
  try{
-  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download="vtoraya-zhizn-save.json";
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-  toast("Файл сохранения подготовлен.");
+  const payload={app:"FIX & FLIP",schema:10,exportedAt:new Date().toISOString(),state};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="fix-and-flip-save.json";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1200);toast("Экспорт сохранения подготовлен.");
  }catch(e){toast("Не удалось экспортировать сохранение.");}
 };
-
-document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
-document.getElementById("importFile").onchange=e=>{
- const file=e.target.files&&e.target.files[0];
- if(!file)return;
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
  const reader=new FileReader();
  reader.onload=()=>{
   try{
-   const raw=JSON.parse(reader.result);
-   if(!validObject(raw)||(!("coins" in raw)&&!("marketItem" in raw)&&!("sales" in raw))){
-    throw new Error("Неверный формат");
-   }
-   if(!confirm("Импорт заменит текущий прогресс. Продолжить?"))return;
-   state=normalize(raw);
-   save();render();toast("Сохранение импортировано.");
+   const parsed=JSON.parse(reader.result),raw=isObj(parsed.state)?parsed.state:parsed;
+   if(!isObj(raw)||(!("coins"in raw)&&!("marketItem"in raw)&&!("sales"in raw)))throw new Error("invalid");
+   if(!confirm("Импорт заменит текущий прогресс. Перед продолжением убедись, что экспортировал текущую игру. Продолжить?"))return;
+   state=migrate(raw);save();render();toast("Сохранение импортировано.");
   }catch(err){toast("Файл не распознан. Текущий прогресс не изменён.");}
   e.target.value="";
  };
@@ -647,6 +556,8 @@ document.getElementById("importFile").onchange=e=>{
  reader.readAsText(file);
 };
 
+// Startup: preserve a loaded legacy save, initialize a contract only if absent.
+ensureContract();
 render();
 save();
 </script>
